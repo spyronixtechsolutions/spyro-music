@@ -1,6 +1,21 @@
 import { SONGS } from './songs.js';
 import { STATION_ART } from './station-art.js';
 
+/* ---------- one-time move of saved data from the copy inside the APK to the online copy ---------- */
+// They count as different websites, so each has its own storage. The Android app asks the built-in copy
+// (?export=1) for its data once, then hands it to the online copy, which takes it over here.
+(() => {
+  const B = window.DhamaalTV; if (!B) return;
+  if (new URLSearchParams(location.search).has('export') && B.saveOldData) {
+    const d = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); d[k] = localStorage.getItem(k); }
+    B.saveOldData(JSON.stringify(d));
+    throw new Error('data handed over'); // stop: this page only exports
+  }
+  const j = B.takeOldData ? B.takeOldData() : '';
+  if (j) { try { const d = JSON.parse(j); for (const k in d) localStorage.setItem(k, d[k]); } catch (e) {} }
+})();
+
 /* ---------- helpers ---------- */
 const $ = (s) => document.querySelector(s);
 const LS = {
