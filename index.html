@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Newsreader:ital,wght@1,300;1,400&family=Inter:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
   <header class="top">
@@ -103,6 +103,7 @@
     </section>
 
     <footer class="sx-footer">
+      <label><input type="checkbox" id="todMode"> Music by time of day: Bhakti / Buddha Vandana in the morning, Purane Geet in the evening</label>
       <label><input type="checkbox" id="noRepeat"> 24-hour no-repeat: recently played songs go to the back</label>
       <button id="resetHistory" class="link">Reset history</button>
       <button id="restoreRemoved" class="link" hidden>Restore removed songs</button>
@@ -138,6 +139,7 @@
         <span class="am-station am-only" id="amStation"></span>
         <button id="modeBtn" class="pill small ghost mode-btn" title="Play hooks or full songs on this station">Full songs</button>
         <button id="djToggle" class="pill small ghost">DJ tools</button>
+        <button id="sleepBtn" class="pill small ghost sleep-btn" title="Sleep timer: music fades out and stops">☾ Sleep</button>
       </div>
 
       <div class="radio-main">
@@ -272,6 +274,6 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script type="module" src="app.js?v=29"></script>
+  <script type="module" src="app.js?v=33"></script>
 </body>
 </html>

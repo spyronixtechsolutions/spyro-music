@@ -239,7 +239,7 @@ function loadYT() {
         width: '100%', height: '100%',
         playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: IS_TV ? 0 : 1, iv_load_policy: 3 },
         events: {
-          onReady: () => { d.ready = true; d.player.getIframe().setAttribute('tabindex', '-1'); if (ytReadyAll() && pending) { const p = pending; pending = null; p(); } },
+          onReady: () => { d.ready = true; d.player.getIframe().setAttribute('tabindex', '-1'); wrapVolume(d); if (ytReadyAll() && pending) { const p = pending; pending = null; p(); } },
           onStateChange: (e) => onDeckState(d, e),
           onError: (e) => onDeckError(d, e),
         },
@@ -722,48 +722,110 @@ async function keepAwake() {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.playing) keepAwake(); });
 
+/* ---------- sleep timer: fades the music out slowly, then stops ---------- */
+// Every volume the DJ logic sets is multiplied by sleepGain, so the fade works through song changes too.
+let sleepGain = 1, sleepEnd = 0, sleepTimer = null;
+const SLEEP_STEPS = [0, 15, 30, 60, 90];          // minutes; 0 = off
+const SLEEP_FADE = 60;                            // seconds of fade before it stops
+function wrapVolume(d) {
+  const raw = d.player.setVolume.bind(d.player);
+  d.vol = 100;
+  d.player.setVolume = (v) => { d.vol = v; raw(Math.round(v * sleepGain)); };
+  d.player.getVolume = () => d.vol;
+}
+function applySleepGain() {
+  for (const d of decks) if (d.ready) d.player.setVolume(d.vol ?? 100);
+  liveAudio.volume = Math.max(0, Math.min(1, sleepGain));
+}
+function setSleep(min) {
+  clearInterval(sleepTimer); sleepTimer = null;
+  sleepGain = 1; applySleepGain();
+  sleepEnd = min ? Date.now() + min * 60000 : 0;
+  if (min) sleepTimer = setInterval(sleepTick, 1000);
+  renderSleep();
+}
+function sleepTick() {
+  const left = (sleepEnd - Date.now()) / 1000;
+  if (left <= 0) {
+    if (state.playing) togglePlay();
+    setSleep(0);
+    toast('Good night · music stopped');
+    return;
+  }
+  const g = left < SLEEP_FADE ? left / SLEEP_FADE : 1;
+  if (g !== sleepGain) { sleepGain = g; applySleepGain(); }
+  if (Math.round(left) % 30 === 0) renderSleep();
+}
+function cycleSleep() {
+  const curMin = sleepEnd ? Math.ceil((sleepEnd - Date.now()) / 60000) : 0;
+  const next = SLEEP_STEPS.find((m) => m > curMin + 1) ?? 0;   // next longer step, then off
+  setSleep(next);
+  toast(next ? `Sleep timer: music stops in ${next} min` : 'Sleep timer off');
+}
+function renderSleep() {
+  const b = $('#sleepBtn'); if (!b) return;
+  const left = sleepEnd ? Math.max(1, Math.ceil((sleepEnd - Date.now()) / 60000)) : 0;
+  b.textContent = left ? `☾ ${left}m` : '☾ Sleep';
+  b.classList.toggle('on', !!left);
+}
+
+/* ---------- music by time of day ---------- */
+// When nothing is playing, the start button (and the TV when it switches on) picks music for the hour.
+function todPick() {
+  if (!LS.get('todMode', true)) return null;
+  const h = new Date().getHours();
+  let id = null, why = '';
+  if (h >= 5 && h < 10) { id = new Date().getDate() % 2 ? 'bhakti' : 'bhim'; why = 'Morning'; }
+  else if (h >= 17 && h < 22) { id = 'melody'; why = 'Evening'; }
+  const st = id && stations().find((m) => m.id === id);
+  return st ? { id: st.id, name: st.name, why } : null;
+}
+
 /* ---------- navigation ---------- */
+// Back returns to the exact place on the home screen you left from (the row and the card you opened).
+let homeSpot = null;
+function spotKey(el) {
+  if (!el || !el.closest || !el.closest('#home')) return null;
+  for (const a of ['data-mix', 'data-live', 'data-liveband', 'data-pl', 'data-ytm', 'data-lang']) {
+    const host = el.closest(`[${a}]`); if (host) return `[${a}="${CSS.escape(host.getAttribute(a))}"]`;
+  }
+  return el.id ? '#' + el.id : null;
+}
 function showPlayer(push = true) {
+  if (!$('#home').hidden) homeSpot = { y: window.scrollY, key: spotKey(lastHomeClick || document.activeElement) };
   $('#home').hidden = true; $('#mini').hidden = true; $('#player').hidden = false;
   window.scrollTo(0, 0);
   if (IS_TV) setTimeout(() => { window.scrollTo(0, 0); if (document.activeElement?.closest('#player') == null) navFocus($('#play')); }, 50);
   if (push) history.pushState({ player: 1 }, '', '#play');
 }
-
-/* ---------- Back: return to the previous station, then home ---------- */
-const navStack = [];
-let navBack = false;
-function rememberStation(nextKey) {
-  if (navBack || $('#player').hidden) return;
-  const curKey = state.live ? 'live:' + state.live.id : state.mixId;
-  if (!curKey || curKey === nextKey) return;
-  navStack.push({ key: curKey, title: state.title, live: state.live || null });
-  if (navStack.length > 30) navStack.shift();
-}
-function goBack() {
-  const prev = navStack.pop();
-  if (!prev) { history.back(); return true; }
-  navBack = true;
-  try {
-    if (prev.live) startLive(prev.live);
-    else startMix(prev.key, prev.title);
-  } finally { navBack = false; }
-  toast(`Back to ${prev.live ? prev.live.name : prev.title}`);
+let lastHomeClick = null;
+document.addEventListener('click', (e) => { if (e.target.closest?.('#home')) lastHomeClick = e.target; }, true);
+function restoreHomeSpot() {
+  const spot = homeSpot; if (!spot) return false;
+  window.scrollTo(0, spot.y);
+  const el = spot.key && $('#home ' + spot.key);
+  if (el && IS_TV) {
+    navFocus(el);
+    el.scrollIntoView({ block: 'center', inline: 'center' }); // TV rows slide sideways: bring the card back into view
+  } else if (el) {
+    const row = el.parentElement; // phone rows (live tiles) slide sideways inside themselves only
+    if (row && row.scrollWidth > row.clientWidth) row.scrollLeft = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+    window.scrollTo(0, spot.y);
+  }
   return true;
 }
+function goBack() { history.back(); return true; }
 
 function showHome() {
-  navStack.length = 0;
   document.body.classList.remove('halo-mode');
   $('#player').hidden = true; $('#home').hidden = false;
   $('#mini').hidden = !state.queue.length;
   renderHome();
-  if (IS_TV) setTimeout(focusDefault, 50);
+  requestAnimationFrame(() => { if (!restoreHomeSpot() && IS_TV) focusDefault(); });
 }
 window.addEventListener('popstate', () => { if ($('#player').hidden) return; showHome(); });
 
 function startMix(mixId, title, firstSong) {
-  rememberStation(mixId);
   if (state.live) stopLive();
   let list = songsForMix(mixId);
   if (!list.length && !firstSong) { toast('No songs here for the selected languages.'); return; }
@@ -849,7 +911,6 @@ function stopLive() {
 
 async function startLive(st) {
   if (!st) return;
-  rememberStation('live:' + st.id);
   stopSongs();
   state.live = st; state.mixId = 'live'; state.title = 'Live Radio'; state.queue = []; state.idx = 0;
   state.station = 'live:' + st.id; LS.set('station', state.station);
@@ -1156,10 +1217,12 @@ function renderHero() {
   $('#statLoved').textContent = Object.keys(state.loved).length;
   const busy = state.live || state.queue.length;
   const name = busy ? (state.live ? state.live.name : state.title) : stationName(state.station);
-  $('#heroPlayLabel').textContent = busy ? `Back to ${name}` : name ? `Resume ${name}` : 'Play Sab Kuch';
+  const tod = !busy && todPick();
+  $('#heroPlayLabel').textContent = busy ? `Back to ${name}` : tod ? `${tod.why} · ${tod.name}` : name ? `Resume ${name}` : 'Play Sab Kuch';
 }
 function startLast() {
   if (state.live || state.queue.length) { showPlayer(); return; }
+  const tod = todPick(); if (tod) { startMix(tod.id, tod.name); return; }
   if (state.station.startsWith('live:')) { startLive(LIVE.find((x) => 'live:' + x.id === state.station) || LIVE[0]); return; }
   const st = state.station.startsWith('melody:')
     ? (radioBands().find((b) => b.id === state.station) || radioBands()[0])
@@ -1524,6 +1587,9 @@ function bind() {
     toast('Added. Find it in "My Tracks".'); renderMixes();
   });
 
+  $('#todMode').checked = LS.get('todMode', true);
+  $('#todMode').addEventListener('change', (e) => { LS.set('todMode', e.target.checked); renderHero(); });
+  $('#sleepBtn').addEventListener('click', cycleSleep);
   $('#noRepeat').checked = state.noRepeat;
   $('#noRepeat').addEventListener('change', (e) => { state.noRepeat = e.target.checked; LS.set('noRepeat', state.noRepeat); });
   $('#resetHistory').addEventListener('click', () => { state.played = {}; LS.set('played', {}); toast('Play history cleared.'); });
@@ -1733,6 +1799,8 @@ function initTvRemote() {
       p.setVolume(10);
       setTimeout(() => { p.setVolume(100); dlog('voltest: mute'); p.mute(); setTimeout(() => { p.unMute(); dlog('voltest: done'); }, 3000); }, 4000);
     }
+    else if (k === 'sleeptest') setSleep(0.1);          // diagnostic: 6-second sleep timer
+    else if (k === 'sleepgain') return sleepGain;
     else if (k === 'chup') tune(1);
     else if (k === 'chdown') tune(-1);
     else if (k === 'next') state.live ? tune(1) : next();
@@ -1761,6 +1829,7 @@ if (location.hash === '#play') history.replaceState(null, '', location.pathname)
 let autostarted = false;
 function autostartRadio() {
   if (autostarted) return; autostarted = true;
+  const tod = todPick(); if (tod) { startMix(tod.id, tod.name); toast(`${tod.why} music · ${tod.name}`); return; }
   if (state.station.startsWith('live:')) { startLive(LIVE.find((x) => 'live:' + x.id === state.station) || LIVE[0]); return; }
   const st = state.station.startsWith('melody:')
     ? (radioBands().find((b) => b.id === state.station) || radioBands()[0])
@@ -1785,6 +1854,8 @@ else {
     else if (k === 'prev') state.live ? tune(-1) : prev();
     else if (k === 'fwd15') seekBy(15);
     else if (k === 'back15') seekBy(-15);
+    else if (k === 'sleeptest') setSleep(0.1);          // diagnostic: 6-second sleep timer
+    else if (k === 'sleepgain') return sleepGain;
     else if (k === 'chup') tune(1);
     else if (k === 'chdown') tune(-1);
     return true;

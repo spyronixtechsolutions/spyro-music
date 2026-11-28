@@ -1124,3 +1124,11 @@ html:has(body.halo-mode) { background: #0e0e12; }
   .mode-radio.live .controls .icon-btn { width: 46px; height: 46px; padding: 12px; }
   .mode-radio.live .controls .play { width: 66px; height: 66px; }
 }
+
+/* sleep timer button: glows while a timer is running */
+.sleep-btn.on { background: #ffcf8a; color: #2a1606; border-color: #ffcf8a; }
+.mode-am .sleep-btn.on { background: #fff; color: #0e0e12; }
+@media (max-width: 560px) {
+  .mode-radio #djToggle, .mode-radio .onair { display: none; }
+  .mode-radio .sleep-btn { font-size: 10px; padding: 5px 8px; white-space: nowrap; }
+}
