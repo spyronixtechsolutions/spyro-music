@@ -633,10 +633,10 @@ function applyMode() {
   renderGreeting();
   const radio = isRadio();
   // the radio (Purane Geet, Live radio) uses the "Halo" look; everything else the Apple-style player
-  // on the TV the radio keeps the original wooden-radio look (the user's choice)
-  const halo = radio && !IS_TV;
+  // the radio (Purane Geet, Live radio) uses the original wooden-radio look everywhere (the user's choice)
+  const halo = false;
   $('#player').classList.toggle('mode-halo', halo);
-  $('#player').classList.toggle('mode-radio', radio && IS_TV);
+  $('#player').classList.toggle('mode-radio', radio);
   $('#player').classList.toggle('mode-am', !radio);
   document.body.classList.toggle('halo-mode', halo && !$('#player').hidden);
 }
