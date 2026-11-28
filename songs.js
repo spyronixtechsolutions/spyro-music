@@ -1,4 +1,4 @@
-// Seed catalogue. Hook start/end are rough estimates: tune them in-app with the hook editor.
+// Seed catalogue. Hook start/end come from YouTube's "Most replayed" peaks: tune them in-app with the hook editor.
 export const SONGS = [
  {
   "id": "jCEdTq3j-0U",
@@ -9,8 +9,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 279,
-  "start": 47,
-  "end": 102
+  "start": 218,
+  "end": 268
  },
  {
   "id": "udra3Mfw2oo",
@@ -21,8 +21,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 215,
-  "start": 36,
-  "end": 91
+  "start": 11,
+  "end": 61
  },
  {
   "id": "MhgURCPNoD0",
@@ -47,7 +47,7 @@ export const SONGS = [
   ],
   "dur": 185,
   "start": 31,
-  "end": 86
+  "end": 81
  },
  {
   "id": "ZHsKQ_R0ZqI",
@@ -58,8 +58,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 136,
-  "start": 23,
-  "end": 78
+  "start": 13,
+  "end": 63
  },
  {
   "id": "NTHz9ephYTw",
@@ -83,8 +83,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 164,
-  "start": 27,
-  "end": 82
+  "start": 11,
+  "end": 61
  },
  {
   "id": "mH_LFkWxpI0",
@@ -96,8 +96,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 188,
-  "start": 31,
-  "end": 86
+  "start": 32,
+  "end": 82
  },
  {
   "id": "VNs_cCtdbPc",
@@ -109,8 +109,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 268,
-  "start": 45,
-  "end": 100
+  "start": 22,
+  "end": 72
  },
  {
   "id": "vX2cDW8LUWk",
@@ -121,8 +121,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 177,
-  "start": 30,
-  "end": 85
+  "start": 42,
+  "end": 92
  },
  {
   "id": "n_FCrCQ6-bA",
@@ -145,8 +145,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 234,
-  "start": 39,
-  "end": 94
+  "start": 12,
+  "end": 62
  },
  {
   "id": "jFGKJBPFdUA",
@@ -157,8 +157,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 131,
-  "start": 22,
-  "end": 77
+  "start": 65,
+  "end": 115
  },
  {
   "id": "Ax0G_P2dSBw",
@@ -169,8 +169,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 210,
-  "start": 35,
-  "end": 90
+  "start": 32,
+  "end": 82
  },
  {
   "id": "abiL84EAWSY",
@@ -193,8 +193,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 212,
-  "start": 36,
-  "end": 91
+  "start": 64,
+  "end": 114
  },
  {
   "id": "8LZgzAZ2lpQ",
@@ -218,8 +218,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 230,
-  "start": 39,
-  "end": 94
+  "start": 136,
+  "end": 186
  },
  {
   "id": "bzW9fmwcmG4",
@@ -230,8 +230,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 241,
-  "start": 40,
-  "end": 95
+  "start": 46,
+  "end": 96
  },
  {
   "id": "EatzcaVJRMs",
@@ -242,8 +242,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 268,
-  "start": 45,
-  "end": 100
+  "start": 202,
+  "end": 252
  },
  {
   "id": "LCfvYo3ILG0",
@@ -255,8 +255,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 258,
-  "start": 43,
-  "end": 98
+  "start": 13,
+  "end": 63
  },
  {
   "id": "nMbyHqrokYQ",
@@ -279,8 +279,8 @@ export const SONGS = [
    "retro"
   ],
   "dur": 326,
-  "start": 50,
-  "end": 105
+  "start": 53,
+  "end": 103
  },
  {
   "id": "7JdEZoffm-Q",
@@ -292,8 +292,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 450,
-  "start": 50,
-  "end": 105
+  "start": 268,
+  "end": 318
  },
  {
   "id": "Nl9-rpuwp3E",
@@ -316,8 +316,8 @@ export const SONGS = [
    "retro"
   ],
   "dur": 235,
-  "start": 35,
-  "end": 90
+  "start": 38,
+  "end": 88
  },
  {
   "id": "ZFZMPjMbvtU",
@@ -328,8 +328,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 373,
-  "start": 50,
-  "end": 105
+  "start": 170,
+  "end": 220
  },
  {
   "id": "2YDZDHF20_M",
@@ -340,8 +340,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 308,
-  "start": 50,
-  "end": 105
+  "start": 244,
+  "end": 294
  },
  {
   "id": "wfAIdZKs6Ok",
@@ -352,8 +352,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 323,
-  "start": 50,
-  "end": 105
+  "start": 130,
+  "end": 180
  },
  {
   "id": "EsXG4YET4zs",
@@ -364,8 +364,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 165,
-  "start": 28,
-  "end": 83
+  "start": 16,
+  "end": 66
  },
  {
   "id": "K-pX4qwtAxA",
@@ -388,8 +388,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 204,
-  "start": 34,
-  "end": 89
+  "start": 31,
+  "end": 81
  },
  {
   "id": "HoDgYV1NzAI",
@@ -400,8 +400,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 308,
-  "start": 50,
-  "end": 105
+  "start": 189,
+  "end": 239
  },
  {
   "id": "sOhESxhibAM",
@@ -425,8 +425,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 252,
-  "start": 42,
-  "end": 97
+  "start": 164,
+  "end": 214
  },
  {
   "id": "dWqb-WqbGh8",
@@ -437,8 +437,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 257,
-  "start": 43,
-  "end": 98
+  "start": 126,
+  "end": 176
  },
  {
   "id": "vt4jX0iRgCg",
@@ -461,8 +461,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 234,
-  "start": 39,
-  "end": 94
+  "start": 92,
+  "end": 142
  },
  {
   "id": "gFr5p5AyuD0",
@@ -498,8 +498,8 @@ export const SONGS = [
    "bhakti"
   ],
   "dur": 359,
-  "start": 50,
-  "end": 105
+  "start": 81,
+  "end": 131
  },
  {
   "id": "f026HZbW7n0",
@@ -511,8 +511,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 203,
-  "start": 34,
-  "end": 89
+  "start": 79,
+  "end": 129
  },
  {
   "id": "ph4i-C8UC1w",
@@ -536,8 +536,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 203,
-  "start": 34,
-  "end": 89
+  "start": 146,
+  "end": 196
  },
  {
   "id": "5X7WWVTrBvM",
@@ -561,8 +561,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 254,
-  "start": 43,
-  "end": 98
+  "start": 72,
+  "end": 122
  },
  {
   "id": "RYqJ5w-GrfM",
@@ -573,8 +573,8 @@ export const SONGS = [
    "bhakti"
   ],
   "dur": 332,
-  "start": 50,
-  "end": 105
+  "start": 277,
+  "end": 327
  },
  {
   "id": "vB1qh0eUv78",
@@ -597,8 +597,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 370,
-  "start": 50,
-  "end": 130
+  "start": 194,
+  "end": 244
  },
  {
   "id": "AMuRRXCuy-4",
@@ -609,8 +609,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 315,
-  "start": 47,
-  "end": 127
+  "start": 234,
+  "end": 284
  },
  {
   "id": "ALcunSNj794",
@@ -621,8 +621,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 363,
-  "start": 50,
-  "end": 130
+  "start": 201,
+  "end": 251
  },
  {
   "id": "xP2OcqFcKSY",
@@ -633,8 +633,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 297,
-  "start": 44,
-  "end": 124
+  "start": 57,
+  "end": 107
  },
  {
   "id": "mfEQgoVi7P4",
@@ -645,8 +645,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 248,
-  "start": 37,
-  "end": 117
+  "start": 115,
+  "end": 165
  },
  {
   "id": "Eylt4Rbq-RA",
@@ -669,8 +669,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 280,
-  "start": 42,
-  "end": 122
+  "start": 152,
+  "end": 202
  },
  {
   "id": "McP9D114BfU",
@@ -681,8 +681,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 255,
-  "start": 38,
-  "end": 118
+  "start": 62,
+  "end": 112
  },
  {
   "id": "vLpRfaRiDnk",
@@ -693,8 +693,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 267,
-  "start": 40,
-  "end": 120
+  "start": 91,
+  "end": 141
  },
  {
   "id": "LZ_YUOr-tYw",
@@ -729,8 +729,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 201,
-  "start": 30,
-  "end": 100
+  "start": 123,
+  "end": 173
  },
  {
   "id": "TV4x1DHs6gA",
@@ -741,8 +741,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 507,
-  "start": 50,
-  "end": 120
+  "start": 226,
+  "end": 276
  },
  {
   "id": "-hlYxxb-kwY",
@@ -765,8 +765,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 319,
-  "start": 47,
-  "end": 117
+  "start": 52,
+  "end": 102
  },
  {
   "id": "X-B0qqLmdmM",
@@ -801,8 +801,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 287,
-  "start": 43,
-  "end": 113
+  "start": 75,
+  "end": 125
  },
  {
   "id": "60ItHLz5WEA",
@@ -825,8 +825,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 192,
-  "start": 28,
-  "end": 83
+  "start": 79,
+  "end": 129
  },
  {
   "id": "YJVmu6yttiw",
@@ -837,8 +837,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 219,
-  "start": 32,
-  "end": 87
+  "start": 103,
+  "end": 153
  },
  {
   "id": "WSeNSzJ2-Jw",
@@ -849,8 +849,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 246,
-  "start": 36,
-  "end": 91
+  "start": 28,
+  "end": 78
  },
  {
   "id": "YqeW9_5kURI",
@@ -861,8 +861,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 179,
-  "start": 26,
-  "end": 81
+  "start": 34,
+  "end": 84
  },
  {
   "id": "HMUDVMiITOU",
@@ -873,8 +873,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 217,
-  "start": 32,
-  "end": 87
+  "start": 67,
+  "end": 117
  },
  {
   "id": "ALZHF5UqnU4",
@@ -885,8 +885,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 200,
-  "start": 30,
-  "end": 85
+  "start": 64,
+  "end": 114
  },
  {
   "id": "nCg3ufihKyU",
@@ -909,8 +909,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 234,
-  "start": 35,
-  "end": 90
+  "start": 12,
+  "end": 62
  },
  {
   "id": "wJnBTPUQS5A",
@@ -921,8 +921,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 207,
-  "start": 31,
-  "end": 86
+  "start": 52,
+  "end": 102
  },
  {
   "id": "v2-9rIL_f4w",
@@ -933,8 +933,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 181,
-  "start": 27,
-  "end": 82
+  "start": 11,
+  "end": 61
  },
  {
   "id": "6BYIKEH0RCQ",
@@ -945,8 +945,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 192,
-  "start": 28,
-  "end": 83
+  "start": 11,
+  "end": 61
  },
  {
   "id": "l12_JIQ2TqA",
@@ -958,8 +958,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 218,
-  "start": 32,
-  "end": 87
+  "start": 61,
+  "end": 111
  },
  {
   "id": "z6H7QX0fQrE",
@@ -971,7 +971,7 @@ export const SONGS = [
    "edm"
   ],
   "dur": 211,
-  "start": 31,
+  "start": 36,
   "end": 86
  },
  {
@@ -983,8 +983,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 173,
-  "start": 25,
-  "end": 80
+  "start": 95,
+  "end": 145
  },
  {
   "id": "gvyUuxdRdR4",
@@ -995,8 +995,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 152,
-  "start": 22,
-  "end": 77
+  "start": 101,
+  "end": 148
  },
  {
   "id": "ElZfdU54Cp8",
@@ -1007,8 +1007,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 205,
-  "start": 30,
-  "end": 85
+  "start": 31,
+  "end": 81
  },
  {
   "id": "T94PHkuydcw",
@@ -1019,8 +1019,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 381,
-  "start": 50,
-  "end": 105
+  "start": 314,
+  "end": 364
  },
  {
   "id": "YxWlaYCA8MU",
@@ -1032,8 +1032,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 203,
-  "start": 30,
-  "end": 85
+  "start": 67,
+  "end": 117
  },
  {
   "id": "LK7-_dgAVQE",
@@ -1045,8 +1045,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 222,
-  "start": 33,
-  "end": 88
+  "start": 105,
+  "end": 155
  },
  {
   "id": "cWMxCE2HTag",
@@ -1070,8 +1070,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 206,
-  "start": 30,
-  "end": 85
+  "start": 27,
+  "end": 77
  },
  {
   "id": "qOkE3ekdaco",
@@ -1094,8 +1094,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 209,
-  "start": 31,
-  "end": 111
+  "start": 11,
+  "end": 61
  },
  {
   "id": "BB6KvXQx090",
@@ -1106,8 +1106,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 330,
-  "start": 49,
-  "end": 129
+  "start": 272,
+  "end": 322
  },
  {
   "id": "_ovdm2yX4MA",
@@ -1131,8 +1131,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 208,
-  "start": 31,
-  "end": 86
+  "start": 114,
+  "end": 164
  },
  {
   "id": "RLzC55ai0eo",
@@ -1143,8 +1143,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 199,
-  "start": 29,
-  "end": 84
+  "start": 20,
+  "end": 70
  },
  {
   "id": "jGHlAPCaVoU",
@@ -1155,8 +1155,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 581,
-  "start": 50,
-  "end": 120
+  "start": 434,
+  "end": 484
  },
  {
   "id": "uQOi3jlBZFA",
@@ -1167,8 +1167,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 413,
-  "start": 50,
-  "end": 120
+  "start": 283,
+  "end": 333
  },
  {
   "id": "m677ZVnpQj8",
@@ -1179,8 +1179,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 281,
-  "start": 42,
-  "end": 112
+  "start": 175,
+  "end": 225
  },
  {
   "id": "yTIvMEbj8PA",
@@ -1191,8 +1191,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 687,
-  "start": 50,
-  "end": 120
+  "start": 362,
+  "end": 412
  },
  {
   "id": "Zqa-rgL5-DI",
@@ -1215,8 +1215,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 281,
-  "start": 42,
-  "end": 97
+  "start": 175,
+  "end": 225
  },
  {
   "id": "hEHNef66HT0",
@@ -1227,8 +1227,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 144,
-  "start": 21,
-  "end": 76
+  "start": 74,
+  "end": 124
  },
  {
   "id": "1YBl3Zbt80A",
@@ -1239,8 +1239,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 173,
-  "start": 25,
-  "end": 80
+  "start": 105,
+  "end": 155
  },
  {
   "id": "IBvg3WeqP1U",
@@ -1251,8 +1251,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 404,
-  "start": 50,
-  "end": 105
+  "start": 236,
+  "end": 286
  },
  {
   "id": "yThYwOixjYg",
@@ -1264,8 +1264,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 227,
-  "start": 34,
-  "end": 89
+  "start": 57,
+  "end": 107
  },
  {
   "id": "651huO7TOWI",
@@ -1276,8 +1276,8 @@ export const SONGS = [
    "baraat"
   ],
   "dur": 222,
-  "start": 33,
-  "end": 88
+  "start": 16,
+  "end": 66
  },
  {
   "id": "fbwCgt1hMD4",
@@ -1300,8 +1300,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 277,
-  "start": 41,
-  "end": 96
+  "start": 48,
+  "end": 98
  },
  {
   "id": "9mWdw-09dso",
@@ -1312,8 +1312,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 163,
-  "start": 24,
-  "end": 79
+  "start": 11,
+  "end": 61
  },
  {
   "id": "hjWf8A0YNSE",
@@ -1348,8 +1348,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 302,
-  "start": 45,
-  "end": 100
+  "start": 110,
+  "end": 160
  },
  {
   "id": "IcrbM1l_BoI",
@@ -1384,8 +1384,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 276,
-  "start": 41,
-  "end": 96
+  "start": 199,
+  "end": 249
  },
  {
   "id": "e2vBLd5Egnk",
@@ -1396,8 +1396,8 @@ export const SONGS = [
    "edm"
   ],
   "dur": 231,
-  "start": 34,
-  "end": 89
+  "start": 56,
+  "end": 106
  },
  {
   "id": "slNebO7Yips",
@@ -1409,8 +1409,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 274,
-  "start": 41,
-  "end": 96
+  "start": 77,
+  "end": 127
  },
  {
   "id": "5Eqb_-j3FDA",
@@ -1421,8 +1421,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 277,
-  "start": 41,
-  "end": 96
+  "start": 48,
+  "end": 98
  },
  {
   "id": "VuG7ge_8I2Y",
@@ -1458,8 +1458,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 172,
-  "start": 25,
-  "end": 80
+  "start": 13,
+  "end": 63
  },
  {
   "id": "HrnrqYxYrbk",
@@ -1470,8 +1470,8 @@ export const SONGS = [
    "bbchill"
   ],
   "dur": 273,
-  "start": 40,
-  "end": 95
+  "start": 200,
+  "end": 250
  },
  {
   "id": "l_MyUGq7pgs",
@@ -1482,8 +1482,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 220,
-  "start": 33,
-  "end": 88
+  "start": 161,
+  "end": 211
  },
  {
   "id": "8DMF0U6xV78",
@@ -1494,8 +1494,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 282,
-  "start": 42,
-  "end": 97
+  "start": 60,
+  "end": 110
  },
  {
   "id": "jMfvlh0tjyo",
@@ -1506,8 +1506,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 308,
-  "start": 46,
-  "end": 101
+  "start": 229,
+  "end": 279
  },
  {
   "id": "puKD3nkB1h4",
@@ -1518,8 +1518,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 305,
-  "start": 45,
-  "end": 100
+  "start": 65,
+  "end": 115
  },
  {
   "id": "IjBAgWKW12Y",
@@ -1530,8 +1530,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 380,
-  "start": 50,
-  "end": 105
+  "start": 302,
+  "end": 352
  },
  {
   "id": "L7qibUCmY-k",
@@ -1542,8 +1542,8 @@ export const SONGS = [
    "gym"
   ],
   "dur": 128,
-  "start": 19,
-  "end": 74
+  "start": 31,
+  "end": 81
  },
  {
   "id": "3nA1hmKCRpE",
@@ -1554,8 +1554,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 227,
-  "start": 34,
-  "end": 89
+  "start": 87,
+  "end": 137
  },
  {
   "id": "rW9_-dVCmrM",
@@ -1567,8 +1567,8 @@ export const SONGS = [
    "club"
   ],
   "dur": 184,
-  "start": 27,
-  "end": 82
+  "start": 110,
+  "end": 160
  },
  {
   "id": "xWi8nDUjHGA",
@@ -1579,8 +1579,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 212,
-  "start": 31,
-  "end": 86
+  "start": 32,
+  "end": 82
  },
  {
   "id": "yIIGQB6EMAM",
@@ -1591,8 +1591,8 @@ export const SONGS = [
    "daru"
   ],
   "dur": 202,
-  "start": 30,
-  "end": 85
+  "start": 36,
+  "end": 86
  },
  {
   "id": "5Cx33oie4Zg",
@@ -1604,8 +1604,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 113,
-  "start": 16,
-  "end": 71
+  "start": 60,
+  "end": 109
  },
  {
   "id": "FZcTxHaljps",
@@ -1616,8 +1616,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 303,
-  "start": 45,
-  "end": 125
+  "start": 83,
+  "end": 133
  },
  {
   "id": "7WQ7spaISYw",
@@ -1628,8 +1628,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 291,
-  "start": 43,
-  "end": 123
+  "start": 39,
+  "end": 89
  },
  {
   "id": "zMGYCKr5trw",
@@ -1640,8 +1640,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 195,
-  "start": 29,
-  "end": 109
+  "start": 47,
+  "end": 97
  },
  {
   "id": "YwcRJbaQkFU",
@@ -1652,8 +1652,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 268,
-  "start": 40,
-  "end": 120
+  "start": 196,
+  "end": 246
  },
  {
   "id": "jCbrlknVUJ4",
@@ -1664,8 +1664,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 224,
-  "start": 33,
-  "end": 113
+  "start": 90,
+  "end": 140
  },
  {
   "id": "l7GR1S-HNGo",
@@ -1676,8 +1676,8 @@ export const SONGS = [
    "melody"
   ],
   "dur": 312,
-  "start": 46,
-  "end": 126
+  "start": 29,
+  "end": 79
  },
  {
   "id": "VXzBcOALekA",
@@ -1700,8 +1700,8 @@ export const SONGS = [
    "retro"
   ],
   "dur": 411,
-  "start": 50,
-  "end": 105
+  "start": 43,
+  "end": 93
  },
  {
   "id": "_s519dmwWiU",
@@ -1713,8 +1713,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 221,
-  "start": 33,
-  "end": 88
+  "start": 31,
+  "end": 81
  },
  {
   "id": "VMsn5-a45-s",
@@ -1725,8 +1725,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 348,
-  "start": 50,
-  "end": 105
+  "start": 144,
+  "end": 194
  },
  {
   "id": "Yqj1_V90KJo",
@@ -1737,8 +1737,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 454,
-  "start": 50,
-  "end": 105
+  "start": 161,
+  "end": 211
  },
  {
   "id": "bKZTnnFU9HA",
@@ -1749,8 +1749,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 309,
-  "start": 46,
-  "end": 101
+  "start": 143,
+  "end": 193
  },
  {
   "id": "SBfPs-PMGTA",
@@ -1773,8 +1773,8 @@ export const SONGS = [
    "90s"
   ],
   "dur": 271,
-  "start": 40,
-  "end": 95
+  "start": 220,
+  "end": 267
  },
  {
   "id": "npao6yCXcGs",
@@ -1785,8 +1785,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 223,
-  "start": 33,
-  "end": 88
+  "start": 161,
+  "end": 211
  },
  {
   "id": "2mWaqsC3U7k",
@@ -1797,8 +1797,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 213,
-  "start": 31,
-  "end": 86
+  "start": 145,
+  "end": 195
  },
  {
   "id": "8HDTS80dlr4",
@@ -1809,8 +1809,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 249,
-  "start": 37,
-  "end": 92
+  "start": 68,
+  "end": 118
  },
  {
   "id": "pPhfMZOZGII",
@@ -1821,8 +1821,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 329,
-  "start": 49,
-  "end": 104
+  "start": 172,
+  "end": 222
  },
  {
   "id": "Ut7pg5Cs0jU",
@@ -1845,8 +1845,8 @@ export const SONGS = [
    "trip"
   ],
   "dur": 228,
-  "start": 34,
-  "end": 89
+  "start": 110,
+  "end": 160
  },
  {
   "id": "BmUe3-sfr7E",
@@ -1857,8 +1857,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 210,
-  "start": 31,
-  "end": 86
+  "start": 32,
+  "end": 82
  },
  {
   "id": "hoNb6HuNmU0",
@@ -1869,8 +1869,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 239,
-  "start": 35,
-  "end": 90
+  "start": 15,
+  "end": 65
  },
  {
   "id": "akjdj6iHttY",
@@ -1881,8 +1881,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 259,
-  "start": 38,
-  "end": 93
+  "start": 60,
+  "end": 110
  },
  {
   "id": "AgX2II9si7w",
@@ -1893,8 +1893,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 219,
-  "start": 32,
-  "end": 87
+  "start": 110,
+  "end": 160
  },
  {
   "id": "284Ov7ysmfA",
@@ -1905,8 +1905,8 @@ export const SONGS = [
    "night"
   ],
   "dur": 184,
-  "start": 27,
-  "end": 82
+  "start": 35,
+  "end": 85
  },
  {
   "id": "y3qCpMrb8ug",
@@ -1917,8 +1917,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 251,
-  "start": 37,
-  "end": 117
+  "start": 76,
+  "end": 126
  },
  {
   "id": "pvwD3Y3P19k",
@@ -1929,8 +1929,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 432,
-  "start": 50,
-  "end": 130
+  "start": 115,
+  "end": 165
  },
  {
   "id": "pF1_fucHf9c",
@@ -1965,8 +1965,8 @@ export const SONGS = [
    "bhim"
   ],
   "dur": 328,
-  "start": 49,
-  "end": 129
+  "start": 28,
+  "end": 78
  },
  {
   "id": "6bL1uM-c9-s",
@@ -1977,8 +1977,8 @@ export const SONGS = [
    "bhakti"
   ],
   "dur": 407,
-  "start": 50,
-  "end": 130
+  "start": 51,
+  "end": 101
  },
  {
   "id": "3yczGKnskts",
@@ -2025,8 +2025,8 @@ export const SONGS = [
    "bhakti"
   ],
   "dur": 268,
-  "start": 40,
-  "end": 120
+  "start": 159,
+  "end": 209
  },
  {
   "id": "p25bal4mm9E",
@@ -2037,7 +2037,7 @@ export const SONGS = [
    "bhakti"
   ],
   "dur": 337,
-  "start": 50,
-  "end": 130
+  "start": 187,
+  "end": 237
  }
 ];
