@@ -1068,3 +1068,59 @@ html:has(body.halo-mode) { background: #0e0e12; }
 /* TV wooden radio: knobs stay round when the remote selects them */
 .tv .mode-radio .play, .tv .mode-radio .play:focus, .tv .mode-radio .icon-btn:focus, .tv .mode-radio .am-btn:focus, .tv .mode-radio #back:focus { border-radius: 50% !important; }
 .tv .mode-radio .play:focus, .tv .mode-radio .icon-btn:focus, .tv .mode-radio .am-btn:focus, .tv .mode-radio #back:focus { outline: none !important; box-shadow: 0 0 0 4px #2a1606, 0 0 0 8px #ffcf8a !important; }
+
+/* =====================================================================
+   Phone: the wooden radio fits one screen (art, title, one row of knobs, bands, dial)
+   ===================================================================== */
+@media (max-width: 560px) {
+  body:has(#player.mode-radio:not([hidden])) { padding: 0 10px 12px; }
+  #player.mode-radio { padding-top: max(8px, env(safe-area-inset-top)); }
+  .mode-radio .radio { padding: 12px 14px 14px; border-radius: 22px; }
+  /* header: one line */
+  .mode-radio .radio-head { flex-wrap: nowrap; gap: 6px; margin: 0 0 10px; align-items: center; }
+  .mode-radio #back { width: 38px; height: 38px; flex: none; font-size: 16px; }
+  .mode-radio .onair { font-size: 9px; padding: 4px 6px; flex: none; }
+  .mode-radio .freq { font-size: 17px; padding: 3px 8px; flex: none; }
+  .mode-radio .mode-btn, .mode-radio #djToggle { font-size: 10px; padding: 5px 8px; margin: 0; white-space: nowrap; }
+  .mode-radio .mode-btn { margin-left: auto; }
+  /* artwork: smaller, no black inner frame */
+  .mode-radio .radio-main { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .mode-radio .radio .video, .mode-radio .video { width: min(58vw, 34vh, 230px) !important; height: auto !important; aspect-ratio: 1; margin: 0 auto; border-width: 4px; }
+  .mode-radio .deck .art { padding: 0; }
+  .mode-radio .deck .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  /* title block centred */
+  .mode-radio .radio-info { width: 100%; text-align: center; }
+  .mode-radio .station { font-size: 11px; margin: 0 0 2px; }
+  .mode-radio .radio-info h2 { font-size: 22px; line-height: 26px; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mode-radio #nowArtist { font-size: 14px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mode-radio .eq { display: none; }
+  /* all knobs on one row */
+  .mode-radio .controls { flex-wrap: nowrap; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 6px; row-gap: 0; }
+  .mode-radio .ctl-break { display: none !important; }
+  .mode-radio .controls .icon-btn, .mode-radio .controls .am-btn { width: 40px; height: 40px; padding: 10px; flex: none; }
+  .mode-radio .controls .play { width: 60px; height: 60px; flex: none; }
+  .mode-radio .upnext { font-size: 12px; margin: 4px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mode-radio .am-actions { flex-wrap: nowrap; justify-content: center; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+  .mode-radio .am-actions .am-pill, .mode-radio .am-actions button { font-size: 12px; padding: 6px 12px; flex: none; }
+  /* bands: one sliding row; dial: slimmer */
+  .mode-radio .bands { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 6px; margin: 10px -14px 0; padding: 2px 14px 4px; scrollbar-width: none; }
+  .mode-radio .bands .band { flex: none; font-size: 11px; padding: 6px 10px; }
+  .mode-radio .dial { height: 64px; margin-top: 10px; }
+  .mode-radio .dial-mark { top: 18px; }
+}
+@media (max-width: 560px) {
+  /* fill the screen: the dial sits at the bottom, the artwork grows into the space */
+  .mode-radio .radio { min-height: calc(100dvh - max(8px, env(safe-area-inset-top)) - 12px); display: flex; flex-direction: column; }
+  .mode-radio .radio-main { flex: 1; justify-content: center; }
+  .mode-radio .radio .video, .mode-radio .video { width: min(74vw, 40dvh, 300px) !important; }
+  .mode-radio .dial { margin-top: auto; }
+  .mode-radio .bands { margin-bottom: 10px; }
+  .mode-radio .radio-info h2 { font-size: 24px; line-height: 28px; }
+  /* seven knobs fit across */
+  .mode-radio .controls { gap: 5px; }
+  .mode-radio .controls .icon-btn, .mode-radio .controls .am-btn { width: 36px; height: 36px; padding: 9px; }
+  .mode-radio .controls .play { width: 56px; height: 56px; }
+  .mode-radio.live .controls { gap: 18px; }
+  .mode-radio.live .controls .icon-btn { width: 46px; height: 46px; padding: 12px; }
+  .mode-radio.live .controls .play { width: 66px; height: 66px; }
+}
