@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spyro Music</title>
+  <meta name="description" content="Hooks for the party, full songs for the family and live radio, by Spyronix.">
+  <meta name="theme-color" content="#0e0e12">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&family=Newsreader:ital,wght@1,300;1,400&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css?v=31">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="mark" src="icons/spyronix-mark.png" alt="Spyronix">
+      <div class="wordmark">
+        <h1>Spyro Music</h1>
+        <p>by Spyronix Tech Solutions</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="sx-search" for="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search a song or singer" autocomplete="off">
+      </label>
+      <button id="installBtn" class="sx-btn-secondary" hidden>Install app</button>
+    </div>
+  </header>
+
+  <!-- HOME DASHBOARD (Spyronix design system) -->
+  <main id="home">
+    <span id="songCount" hidden></span>
+    <ul id="results" class="songlist sx-results"></ul>
+
+    <section class="sx-hero" aria-label="Start listening">
+      <div class="sx-hero-copy">
+        <p class="sx-eyebrow">Your music, your way</p>
+        <h2 class="sx-hero-title">What's the <em>scene</em> tonight?</h2>
+        <p class="sx-lede">Hooks for the party, full songs for the family, and live radio when you just want it on.</p>
+        <div class="sx-hero-actions">
+          <button id="heroPlay" class="sx-btn-primary"><span id="heroPlayLabel">Play Sab Kuch</span><span class="sx-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button id="heroLive" class="sx-btn-secondary sx-live-btn"><span class="sx-live-dot" aria-hidden="true"></span>Live radio</button>
+        </div>
+      </div>
+      <div class="sx-stats">
+        <div class="sx-stat"><b id="statSongs">0</b><span>songs in your library</span></div>
+        <div class="sx-stat"><b id="statLive">0</b><span>live radio stations</span></div>
+        <div class="sx-stat"><b id="statLoved">0</b><span>songs you love</span></div>
+      </div>
+    </section>
+
+    <section class="sx-section sx-live-section" id="secLive">
+      <div class="sx-head">
+        <div><p class="sx-eyebrow"><span class="sx-live-dot" aria-hidden="true"></span>Live radio · on air now</p><h3>Listen live</h3></div>
+        <button id="liveAll" class="sx-btn-secondary sx-small">All 31 stations</button>
+      </div>
+      <div id="liveQuick" class="sx-live-row" aria-label="Popular live stations"></div>
+      <div id="liveBands" class="sx-grid sx-grid-sm"></div>
+    </section>
+
+    <section class="sx-section" id="secStations">
+      <div class="sx-head">
+        <div><p class="sx-eyebrow">Stations</p><h3>Pick a mood</h3></div>
+        <div id="langs" class="chips sx-chips" aria-label="Languages"></div>
+      </div>
+      <div id="mixes" class="sx-grid"></div>
+    </section>
+
+    <section class="sx-section" id="secLibrary">
+      <div class="sx-head">
+        <div><p class="sx-eyebrow">Your library</p><h3>Playlists</h3></div>
+        <div class="sx-head-actions">
+          <button id="importBtn" class="sx-btn-primary sx-small"><span>Import playlist</span></button>
+          <button id="newPl" class="sx-btn-secondary sx-small">New playlist</button>
+        </div>
+      </div>
+      <div id="playlists" class="pl-row sx-pl-row"></div>
+    </section>
+
+    <section class="sx-section ytm">
+      <div class="sx-head">
+        <div><p class="sx-eyebrow">YouTube Premium</p><h3>Play a station in YouTube Music</h3></div>
+      </div>
+      <p class="sx-note">Full songs, ad-free with your Premium. No hook cuts or DJ transitions there.</p>
+      <div id="ytmMixes" class="chips sx-chips"></div>
+    </section>
+
+    <section class="sx-section addlink">
+      <div class="sx-head">
+        <div><p class="sx-eyebrow">Add music</p><h3>Add a song from YouTube</h3></div>
+      </div>
+      <form id="addForm">
+        <input id="addUrl" placeholder="Paste a YouTube link" required>
+        <input id="addTitle" placeholder="Title (optional)">
+        <button class="sx-btn-primary sx-small"><span>Add song</span></button>
+      </form>
+      <p class="sx-note">Added songs appear in My Tracks and Sab Kuch.</p>
+    </section>
+
+    <footer class="sx-footer">
+      <label><input type="checkbox" id="noRepeat"> 24-hour no-repeat: recently played songs go to the back</label>
+      <button id="resetHistory" class="link">Reset history</button>
+      <button id="restoreRemoved" class="link" hidden>Restore removed songs</button>
+      <details class="sx-credits"><summary>Photo credits</summary><ul id="photoCredits"></ul></details>
+    </footer>
+  </main>
+
+  <!-- bottom tab bar (phone and PC; the TV uses the remote) -->
+  <nav class="sx-tabbar" id="tabbar" aria-label="Sections">
+    <button data-tab="top" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Home</span></button>
+    <button data-tab="secLive"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8l9-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="14" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Live</span></button>
+    <button data-tab="secStations"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Stations</span></button>
+    <button data-tab="secLibrary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M15 5l4 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Library</span></button>
+  </nav>
+
+  <!-- MINI PLAYER -->
+  <div id="mini" class="mini" hidden>
+    <img id="miniArt" alt="">
+    <div class="mini-text"><b id="miniTitle"></b><span id="miniArtist"></span></div>
+    <button id="miniPlay" class="icon-btn" aria-label="Play or pause"></button>
+    <button id="miniOpen" class="pill small">Open</button>
+  </div>
+
+  <!-- PLAYER: a radio -->
+  <section id="player" hidden>
+   <div class="deck-col">
+    <div class="ambient" id="ambient" aria-hidden="true"></div>
+    <div class="radio" id="radio">
+      <div class="radio-head">
+        <button id="back" class="icon-btn" aria-label="Back to stations">&#8592;</button>
+        <span class="onair radio-only"><span class="live-dot"></span>ON AIR</span>
+        <span class="freq radio-only" id="freq">--.- FM</span>
+        <span class="am-station am-only" id="amStation"></span>
+        <button id="modeBtn" class="pill small ghost mode-btn" title="Play hooks or full songs on this station">Full songs</button>
+        <button id="djToggle" class="pill small ghost">DJ tools</button>
+      </div>
+
+      <div class="radio-main">
+        <div class="art-wrap">
+          <div class="halo-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="video">
+            <div class="deck" id="deckA"><div id="ytA"></div><div class="art"><img alt=""></div></div>
+            <div class="deck" id="deckB"><div id="ytB"></div><div class="art"><img alt=""></div></div>
+          </div>
+        </div>
+        <div class="radio-info">
+          <p class="radio-greet radio-only" id="radioGreet"></p>
+          <p class="halo-eyebrow">अभी बज रहा है · NOW PLAYING</p>
+          <p class="station radio-only" id="mixName"></p>
+          <h2 id="nowTitle"></h2>
+          <p id="nowArtist" class="muted"></p>
+          <div class="eq radio-only" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="vu radio-only" aria-hidden="true">
+            <div class="vu-meter"><span class="vu-scale">VU</span><i class="vu-needle"></i></div>
+            <div class="vu-meter"><span class="vu-scale">VU</span><i class="vu-needle n2"></i></div>
+          </div>
+
+          <div class="am-progress am-only">
+            <div class="am-bar"><div class="am-fill" id="amFill"></div></div>
+            <div class="am-times"><span id="amElapsed">0:00</span><span id="amRemain">-0:00</span></div>
+          </div>
+
+          <div class="controls">
+            <button id="back15" class="am-btn seek" aria-label="Back 15 seconds" data-hi="15 पीछे"></button>
+            <button id="stPrev" class="icon-btn big radio-only" aria-label="Previous station" data-hi="पिछला स्टेशन">&#9664;</button>
+            <button id="amPrev" class="am-btn am-only" aria-label="Previous song"></button>
+            <button id="play" class="play" aria-label="Play or pause" data-hi="चलाएँ / रोकें"></button>
+            <button id="stNext" class="icon-btn big radio-only" aria-label="Next station" data-hi="अगला स्टेशन">&#9654;</button>
+            <span class="ctl-break" aria-hidden="true"></span>
+            <button id="next" class="am-btn skip" aria-label="Next song" data-hi="अगला गाना"></button>
+            <button id="fwd15" class="am-btn seek" aria-label="Forward 15 seconds" data-hi="15 आगे"></button>
+            <button id="love" class="am-btn love" aria-label="Love this song" aria-pressed="false" data-hi="पसंद"></button>
+          </div>
+
+          <p class="upnext muted">Next: <span id="nextUp"></span></p>
+          <div class="am-actions">
+            <button id="queueToggle" class="am-pill">Up Next</button>
+            <button id="addToPl2" class="am-pill">+ Playlist</button>
+            <button id="removeSong" class="am-pill">Remove song</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bands" id="bands" aria-label="Bands"></div>
+      <div class="halo-chips" id="haloChips" aria-label="Stations"></div>
+      <div class="dial radio-only" id="dial" tabindex="0" role="slider" aria-label="Station dial: left and right change station">
+        <div class="dial-scale" id="dialScale"></div>
+        <div class="needle" id="needle"></div>
+      </div>
+    </div>
+
+    <div class="dj-tools" id="djTools" hidden>
+      <div class="mixer">
+        <span class="deck-lbl" id="lblA">A</span>
+        <div class="fader"><div class="fader-knob" id="faderKnob"></div></div>
+        <span class="deck-lbl" id="lblB">B</span>
+      </div>
+      <div class="mixer-settings small">
+        <label for="xfade">Crossfade</label>
+        <input type="range" id="xfade" min="0" max="12" step="1">
+        <b id="xfadeLbl">6s</b>
+        <button id="videoToggle" class="pill small ghost">Video: off</button>
+        <span class="muted" id="mixStatus">Ready</span>
+      </div>
+
+      <div class="row-between small hookhead">
+        <span class="muted">Hook (the part that plays)</span>
+        <span>Next song in <b id="countdown">0:00</b></span>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="hook" id="hookBar"></div>
+        <div class="head" id="playhead"></div>
+        <input type="range" id="rStart" min="0" max="100" step="1" aria-label="Hook start">
+        <input type="range" id="rEnd" min="0" max="100" step="1" aria-label="Hook end">
+      </div>
+      <div class="row-between small">
+        <span>Start <b id="lblStart">0:00</b></span>
+        <span class="muted" id="lblTime">0:00 / 0:00</span>
+        <span>End <b id="lblEnd">0:00</b></span>
+      </div>
+      <div class="hook-tools">
+        <button id="setStart" class="pill small">Start = now</button>
+        <button id="setEnd" class="pill small">End = now</button>
+        <button id="resetHook" class="pill small ghost">Reset hook</button>
+        <button id="prev" class="pill small ghost">&#9198; Previous song</button>
+        <button id="shuffle" class="pill small ghost">Shuffle</button>
+        <button id="fullSong" class="pill small">Full song: off</button>
+        <button id="addToPl" class="pill small">+ Playlist</button>
+      </div>
+    </div>
+   </div>
+   <aside class="queue-col" id="queueCol" hidden>
+    <h2 class="label">Up next <span id="queueCount" class="muted"></span></h2>
+    <ul id="queue" class="songlist"></ul>
+   </aside>
+  </section>
+
+  <dialog id="plDialog">
+    <form method="dialog">
+      <h3>Add to playlist</h3>
+      <div id="plChoices" class="pl-choices"></div>
+      <input id="plNewName" placeholder="New playlist name">
+      <div class="row-between">
+        <button value="cancel" class="pill ghost">Cancel</button>
+        <button id="plCreate" value="create" class="pill">Create &amp; add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="importDialog" class="sx-dialog">
+    <form method="dialog">
+      <h3>Import a playlist</h3>
+      <p class="sx-note">Paste a Spotify, Apple Music, YouTube or YouTube Music playlist link. From any other app, paste the song names, one per line.</p>
+      <textarea id="importText" rows="5" placeholder="https://open.spotify.com/playlist/..."></textarea>
+      <input id="importName" placeholder="Playlist name (optional)">
+      <p id="importStatus" class="sx-note" aria-live="polite"></p>
+      <div class="sx-dialog-actions" id="importStart">
+        <button value="cancel" class="sx-btn-secondary sx-small">Close</button>
+        <button id="importGo" class="sx-btn-primary sx-small"><span>Import</span></button>
+      </div>
+      <div class="sx-dialog-actions" id="importDone" hidden>
+        <button id="importYtm" class="sx-btn-secondary sx-small">Open in YouTube Music</button>
+        <button id="importPlay" class="sx-btn-primary sx-small"><span>Play now</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js?v=27"></script>
+</body>
+</html>

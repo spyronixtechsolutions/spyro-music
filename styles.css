@@ -1,0 +1,1070 @@
+:root {
+  --bg: #140b22;
+  --bg2: #1e1233;
+  --card: #26173f;
+  --line: #3a2860;
+  --text: #f6efff;
+  --muted: #a996c9;
+  --saffron: #ffb020;
+  --pink: #ff3d81;
+  --radius: 16px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  max-width: 760px; margin: 0 auto; padding: 0 16px 110px;
+  background-image: radial-gradient(circle at 20% -10%, #3b1460 0, transparent 45%),
+                    radial-gradient(circle at 110% 10%, #4a1030 0, transparent 40%);
+  background-attachment: fixed;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+input { font: inherit; color: var(--text); }
+h1, h2, h3, p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 24px 0 10px; font-weight: 600; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+section > .row-between { margin: 24px 0 10px; }
+.row-between .label { margin: 0; }
+[hidden] { display: none !important; }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 6px; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.brand p { font-size: 12px; color: var(--saffron); }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: url(icons/icon.svg) center/cover; box-shadow: 0 0 24px #ff3d8155; }
+
+.pill { background: linear-gradient(135deg, var(--saffron), var(--pink)); border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; color: #1a0b1f; }
+.pill.small { padding: 7px 14px; font-size: 13px; }
+.pill.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.pill.on { box-shadow: 0 0 0 2px var(--text) inset; }
+.link { background: none; border: 0; color: var(--saffron); text-decoration: underline; padding: 0; }
+.icon-btn { background: var(--card); border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; font-size: 18px; flex: none; }
+.icon-btn.big { width: 52px; height: 52px; font-size: 20px; }
+
+/* search */
+.search { margin-top: 14px; position: relative; }
+.search input, .addlink input, dialog input {
+  width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; outline: none;
+}
+.search input:focus, .addlink input:focus { border-color: var(--saffron); }
+#songCount { position: absolute; right: 14px; top: 14px; font-size: 12px; pointer-events: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--bg2); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+.chip.on { background: var(--saffron); color: #1a0b1f; border-color: var(--saffron); font-weight: 700; }
+
+/* mixes */
+.mix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+.mix {
+  position: relative; text-align: left; border: 1px solid #ffffff14; border-radius: var(--radius); padding: 16px; min-height: 140px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; overflow: hidden;
+  background: linear-gradient(160deg, var(--c1) 0%, var(--c2) 100%);
+  transition: transform .15s ease;
+}
+.mix:hover { transform: translateY(-2px); }
+.mix:active { transform: scale(.98); }
+.mix h3 { font-size: 18px; font-weight: 800; text-shadow: 0 1px 8px #0006; }
+.mix p { font-size: 12.5px; opacity: .9; }
+.mix .count { position: absolute; top: 12px; right: 12px; font-size: 11px; background: #0005; padding: 3px 8px; border-radius: 999px; }
+.mix[disabled] { opacity: .35; cursor: not-allowed; }
+
+/* playlists */
+.pl-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.pl { flex: none; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: left; position: relative; }
+.pl b { display: block; }
+.pl .del { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 16px; }
+.empty { color: var(--muted); font-size: 14px; }
+
+/* song lists */
+.songlist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.song { display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; background: var(--bg2); border: 1px solid transparent; }
+.song.current { border-color: var(--saffron); }
+.song.played { opacity: .55; }
+.song img { width: 64px; height: 36px; object-fit: cover; border-radius: 6px; flex: none; background: #000; }
+.song .meta { flex: 1; min-width: 0; cursor: pointer; }
+.song .meta b, .song .meta span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song .meta span { font-size: 12.5px; color: var(--muted); }
+.song .tag { font-size: 11px; color: var(--saffron); }
+.song button { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+
+.addlink form { display: grid; grid-template-columns: 2fr 1.3fr auto; gap: 8px; }
+.addlink p { margin-top: 6px; }
+footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* mini player */
+.mini {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; width: min(728px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px;
+  background: #241540ee; border: 1px solid var(--line); backdrop-filter: blur(10px); box-shadow: 0 10px 30px #0008;
+}
+.mini img { width: 56px; height: 32px; object-fit: cover; border-radius: 6px; }
+.mini-text { flex: 1; min-width: 0; }
+.mini-text b, .mini-text span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-text span { font-size: 12px; color: var(--muted); }
+
+/* player */
+#player { padding-top: 6px; }
+.player-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.player-top .center { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 14px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.video { position: relative; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
+.deck { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.deck.live { pointer-events: auto; }
+.deck iframe { width: 100%; height: 100%; display: block; border: 0; }
+
+/* crossfader */
+.mixer { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.deck-lbl { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--card); border: 1px solid var(--line); color: var(--muted); transition: all .2s; }
+.deck-lbl.on { background: var(--saffron); color: #1a0b1f; border-color: var(--saffron); box-shadow: 0 0 12px #ffb02088; }
+.fader { flex: 1; position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ffb02055, #ff3d8155); }
+.fader-knob { position: absolute; top: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 6px; background: var(--text); transform: translateY(-50%); box-shadow: 0 2px 8px #0008; }
+.mixer-settings { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.mixer-settings input { flex: 1; max-width: 200px; accent-color: var(--saffron); }
+.mixer-settings #mixStatus { margin-left: auto; }
+
+.now { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin: 14px 0 12px; }
+.now h2 { font-size: 22px; font-weight: 800; }
+.countdown { text-align: right; display: flex; flex-direction: column; flex: none; }
+.countdown b { font-size: 26px; color: var(--saffron); font-variant-numeric: tabular-nums; }
+
+/* timeline with dual range */
+.timeline { position: relative; height: 34px; margin-bottom: 4px; }
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 4px; background: var(--card); }
+.timeline .hook { position: absolute; top: 13px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--saffron), var(--pink)); }
+.timeline .head { position: absolute; top: 6px; width: 3px; height: 22px; background: var(--text); border-radius: 2px; transform: translateX(-1px); pointer-events: none; }
+.timeline input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.timeline input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 18px; height: 28px; border-radius: 6px; background: var(--text); border: 3px solid var(--pink); cursor: ew-resize; }
+.timeline input[type=range]::-moz-range-thumb { pointer-events: auto; width: 14px; height: 24px; border-radius: 6px; background: var(--text); border: 3px solid var(--pink); cursor: ew-resize; }
+.timeline input[type=range]::-webkit-slider-runnable-track { background: none; }
+.timeline input[type=range]::-moz-range-track { background: none; }
+.hook-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.controls { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 18px 0 10px; }
+.play { width: 74px; height: 74px; border-radius: 50%; border: 0; background: linear-gradient(135deg, var(--saffron), var(--pink)); color: #1a0b1f; font-size: 28px; box-shadow: 0 8px 30px #ff3d8166; }
+.controls2 { display: flex; justify-content: center; gap: 10px; }
+
+/* dialog + toast */
+dialog { background: var(--bg2); color: var(--text); border: 1px solid var(--line); border-radius: 18px; width: min(380px, 92vw); padding: 18px; }
+dialog::backdrop { background: #000a; }
+dialog h3 { margin-bottom: 12px; }
+dialog input { margin: 12px 0; }
+.pl-choices { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
+.pl-choices button { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 90px; background: var(--text); color: #1a0b1f; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; z-index: 10; }
+
+@media (max-width: 520px) {
+  .addlink form { grid-template-columns: 1fr; }
+  .now h2 { font-size: 19px; }
+}
+
+.ytm p { margin-bottom: 10px; }
+
+/* ---------- Android TV (10-foot UI, D-pad focus) ---------- */
+.tv body { max-width: 1600px; padding: 0 48px 120px; font-size: 18px; }
+.tv :focus { outline: none; }
+.tv :focus-visible, .tv .song .meta:focus, .tv [data-pl]:focus, .tv button:focus, .tv input:focus, .tv label:focus {
+  outline: 4px solid var(--saffron); outline-offset: 3px; border-radius: 12px;
+}
+.tv .mix:focus { transform: scale(1.05); box-shadow: 0 0 0 4px var(--saffron), 0 12px 30px #0009; outline: none; }
+.tv .mix-grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.tv .mix { min-height: 170px; }
+.tv .mix h3 { font-size: 22px; }
+.tv .label { font-size: 15px; }
+.tv .chip { font-size: 17px; padding: 9px 18px; }
+.tv .pill.small { font-size: 15px; padding: 9px 16px; }
+.tv .song .meta b { font-size: 17px; }
+.tv .search, .tv .addlink { display: none; } /* typing with a remote is painful */
+.tv #player:not([hidden]) { display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; align-items: start; padding-top: 18px; }
+.tv .queue-col { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; padding: 4px 8px; }
+.tv .queue-col .label { margin-top: 0; }
+.tv .mini { width: min(900px, calc(100% - 96px)); }
+.tv .timeline input[type=range]:focus::-webkit-slider-thumb { border-color: var(--saffron); box-shadow: 0 0 0 4px var(--saffron); }
+/* TV player fits one 1080p screen without scrolling */
+.tv #player .video { height: 40vh; width: auto; margin: 0 auto; }
+.tv #player .player-top { margin-bottom: 10px; }
+.tv #player .now { margin: 10px 0 8px; }
+.tv #player .controls { margin: 10px 0 8px; }
+.tv #player .hook-tools { margin-top: 6px; }
+.tv body:has(#player:not([hidden])) > .top { display: none; } /* full screen for the player on TV */
+
+/* ---------- album art instead of video ---------- */
+.deck .art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: #0b0614; }
+.deck .art::before { /* blurred, darkened copy of the art fills the frame */
+  content: ""; position: absolute; inset: -40px; background: var(--art) center/cover; filter: blur(28px) saturate(1.3) brightness(.55);
+}
+.deck .art img { position: relative; height: 82%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: 0 18px 50px #000a; }
+.video.show-video .deck .art { display: none; }
+.mixer-settings #videoToggle { margin-left: 8px; }
+
+/* TV: the player is exactly one screen; only the queue scrolls */
+.tv body:has(#player:not([hidden])) { height: 100vh; overflow: hidden; }
+
+/* ---------- radio ---------- */
+.radio-head { display: flex; align-items: center; gap: 14px; margin: 6px 0 16px; }
+.onair { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; border: 1px solid #ff3d8166;
+  color: var(--pink); font-weight: 800; letter-spacing: .14em; font-size: 13px; background: #ff3d8114; }
+.freq { font-family: "Consolas", "JetBrains Mono", ui-monospace, monospace; font-size: 28px; font-weight: 700; color: var(--saffron);
+  text-shadow: 0 0 14px #ffb02077; letter-spacing: .04em; }
+#djToggle { margin-left: auto; }
+
+.radio-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
+.radio .video { aspect-ratio: 1; width: min(100%, 420px); margin: 0 auto; border-radius: 22px; }
+.radio-info .station { color: var(--saffron); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; margin-bottom: 6px; }
+.radio-info h2 { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.radio-info .upnext { margin-top: 14px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 640px) { .radio-main { grid-template-columns: 300px 1fr; gap: 28px; } .radio .video { width: 300px; } }
+
+/* equalizer bars bounce while music plays */
+.eq { display: flex; gap: 4px; align-items: flex-end; height: 22px; margin-top: 12px; }
+.eq i { width: 5px; height: 4px; border-radius: 2px; background: linear-gradient(var(--saffron), var(--pink)); }
+.radio.playing .eq i { animation: eq .9s ease-in-out infinite alternate; }
+.radio.playing .eq i:nth-child(2) { animation-delay: -.3s; } .radio.playing .eq i:nth-child(3) { animation-delay: -.6s; }
+.radio.playing .eq i:nth-child(4) { animation-delay: -.15s; } .radio.playing .eq i:nth-child(5) { animation-delay: -.45s; }
+@keyframes eq { from { height: 4px; } to { height: 22px; } }
+
+/* the tuning dial */
+.dial { position: relative; height: 78px; margin: 22px 0 6px; border-radius: 14px; cursor: pointer; overflow: hidden;
+  background: linear-gradient(#1a0f2c, #0e0719); border: 1px solid var(--line); box-shadow: inset 0 2px 12px #000a; }
+.dial::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px;
+  background: repeating-linear-gradient(90deg, #a996c955 0 1px, transparent 1px 10px); }
+.dial:focus-visible, .tv .dial:focus { outline: 4px solid var(--saffron); outline-offset: 3px; }
+.dial-scale { position: absolute; inset: 0; }
+.dial-mark { position: absolute; top: 20px; transform: translateX(-50%); text-align: center; color: var(--muted); white-space: nowrap; transition: color .2s; }
+.dial-mark b { display: block; font-family: "Consolas", ui-monospace, monospace; font-size: 13px; }
+.dial-mark small { display: block; font-size: 10.5px; max-width: 80px; overflow: hidden; text-overflow: ellipsis; opacity: .8; }
+.dial-mark.on { color: var(--saffron); }
+.needle { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--pink);
+  box-shadow: 0 0 12px var(--pink), 0 0 2px #fff; transition: left .35s cubic-bezier(.3, 1.4, .5, 1); }
+
+.radio .controls { gap: 18px; }
+.radio .controls .skip { margin-left: 14px; }
+.dj-tools { margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #ffffff06; }
+.dj-tools .hookhead { margin: 14px 0 6px; }
+.dj-tools .hook-tools { margin-top: 10px; }
+@media (max-width: 640px) { .dial-mark small { display: none; } }
+
+/* radio on the TV: one big screen, DJ tools and queue only when asked for */
+.tv body:not(.dj-open) #player:not([hidden]) { display: block; max-width: 1500px; margin: 0 auto; }
+.tv body.dj-open:has(#player:not([hidden])) { height: auto; overflow: auto; }
+.tv .radio-main { grid-template-columns: auto 1fr; gap: 60px; }
+.tv .radio .video, .tv #player .radio .video { height: 50vh; width: auto; aspect-ratio: 1; margin: 0; }
+.tv .radio-info h2 { font-size: 56px; }
+.tv .radio-info #nowArtist { font-size: 28px; }
+.tv .radio-info .station { font-size: 18px; }
+.tv .radio-info .upnext { font-size: 20px; }
+.tv .eq { height: 34px; } .tv .eq i { width: 8px; }
+@keyframes eq { from { height: 4px; } to { height: 100%; } }
+.tv .freq { font-size: 40px; }
+.tv .onair { font-size: 16px; }
+.tv .dial { height: 104px; margin-top: 30px; }
+.tv .dial-mark { top: 26px; }
+.tv .dial-mark b { font-size: 18px; }
+.tv .dial-mark small { font-size: 13px; max-width: 110px; }
+.deck .art img { position: absolute; inset: 8%; width: 84%; height: 84%; aspect-ratio: auto; object-fit: cover; }
+.freq { white-space: nowrap; }
+@media (max-width: 640px) {
+  .freq { font-size: 22px; }
+  .dial-mark b { opacity: 0; font-size: 11px; }
+  .dial-mark::before { content: ""; display: block; width: 6px; height: 6px; margin: 4px auto 0; border-radius: 50%; background: currentColor; }
+  .dial-mark.on b { opacity: 1; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); font-size: 14px; }
+}
+/* only the tuned station's name under the dial (the others are just frequencies) */
+.dial-mark small { visibility: hidden; }
+.dial-mark.on small { visibility: visible; max-width: none; opacity: 1; }
+/* TV: everything on one screen */
+.tv .radio .video, .tv #player .radio .video { height: 44vh; }
+.tv .radio-head { margin: 0 0 10px; }
+.tv .dial { height: 88px; margin-top: 22px; }
+.tv .dial-mark { top: 22px; }
+.tv .radio .controls { margin: 12px 0 0; }
+
+/* =====================================================================
+   Two looks: .mode-radio (Purane Geet, vintage radio) and .mode-am (Apple Music-style)
+   ===================================================================== */
+.mode-am .radio-only, .mode-radio .am-only { display: none !important; }
+.play svg { width: 44%; height: 44%; display: block; margin: auto; }
+.am-btn svg { width: 100%; height: 100%; display: block; }
+#miniPlay svg { width: 16px; height: 16px; display: block; margin: auto; }
+
+/* ---------- Apple Music-style player ---------- */
+.ambient { display: none; }
+.mode-am .ambient {
+  display: block; position: fixed; inset: -12%; z-index: -1; background: center / cover no-repeat;
+  filter: blur(80px) saturate(1.7) brightness(.5); transform: translateZ(0); transition: background-image .8s;
+}
+.mode-am .radio-head { margin-bottom: 18px; }
+.am-station { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #ffffffb3; }
+.mode-am #djToggle, .am-pill {
+  background: #ffffff1f; border: 0; color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px;
+  backdrop-filter: blur(12px);
+}
+.mode-am #djToggle.on, .am-pill.on { background: #fff; color: #111; }
+.mode-am .back, .mode-am #back { background: #ffffff1f; border: 0; color: #fff; }
+
+.mode-am .video {
+  border: 0; border-radius: 16px; overflow: hidden; background: #000;
+  box-shadow: 0 30px 80px #0000008c, 0 6px 20px #00000059;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s;
+}
+.mode-am.paused .video { transform: scale(.86); box-shadow: 0 14px 40px #00000066; }
+.mode-am .deck .art::before { display: none; }
+.mode-am .deck .art img { inset: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+
+.mode-am .radio-info h2 { font-weight: 700; letter-spacing: -.01em; color: #fff; }
+.mode-am #nowArtist { color: #ffffff99; font-size: 18px; margin-top: 2px; }
+.am-progress { margin: 22px 0 4px; }
+.am-bar { height: 6px; border-radius: 3px; background: #ffffff33; overflow: hidden; }
+.am-fill { height: 100%; width: 0; background: #ffffffd9; border-radius: 3px; transition: width .25s linear; }
+.am-times { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: #ffffff8c; font-variant-numeric: tabular-nums; }
+
+.mode-am .controls { justify-content: center; gap: 34px; margin: 14px 0 8px; }
+.am-btn { width: 46px; height: 46px; background: none; border: 0; color: #fff; padding: 4px; border-radius: 50%; }
+.mode-am .play { width: 76px; height: 76px; background: none; box-shadow: none; color: #fff; border-radius: 50%; }
+.mode-am .play svg { width: 64%; height: 64%; }
+.mode-am .controls .skip { margin-left: 0; }
+.mode-am .am-btn:active, .mode-am .play:active { transform: scale(.9); }
+.mode-am .upnext { color: #ffffff80; text-align: center; }
+.am-actions { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+
+/* TV focus in the Apple look: soft white halo instead of the saffron ring */
+.tv .mode-am button:focus { outline: none; background: #ffffff2e; box-shadow: 0 0 0 3px #ffffffcc; transform: scale(1.06); }
+.tv .mode-am .play:focus { background: #ffffff26; }
+
+/* TV layout: big art left, everything else right, no dial */
+.tv .mode-am .radio-main { grid-template-columns: auto 1fr; gap: 90px; }
+.tv .mode-am .radio .video, .tv .mode-am.mode-am .video { height: 62vh; width: auto; aspect-ratio: 1; }
+.tv .mode-am .radio-info h2 { font-size: 64px; }
+.tv .mode-am #nowArtist { font-size: 30px; }
+.tv .am-station { font-size: 18px; }
+.tv .am-times { font-size: 18px; }
+.tv .am-bar { height: 8px; }
+.tv .am-btn { width: 64px; height: 64px; }
+.tv .mode-am .play { width: 104px; height: 104px; }
+.tv .mode-am .upnext { font-size: 20px; }
+.tv .am-pill, .tv .mode-am #djToggle { font-size: 18px; padding: 10px 22px; }
+.tv .mode-am .radio-head { margin-bottom: 40px; }
+
+/* queue / DJ tools beside the player on TV */
+.tv body.queue-open #player:not([hidden]), .tv body.dj-open #player:not([hidden]) {
+  display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; max-width: none;
+}
+.tv body.queue-open .mode-am .radio .video { height: 46vh; }
+.tv body.queue-open .mode-am .radio-info h2 { font-size: 44px; }
+.mode-am .songlist .song { background: #ffffff12; }
+.mode-am .songlist .song.current { border-color: #fff; }
+
+/* ---------- vintage radio (Purane Geet) ---------- */
+body.radio-mode {
+  background: radial-gradient(circle at 25% -10%, #5a3214 0, transparent 50%), linear-gradient(#24150b, #0d0704) fixed;
+}
+.mode-radio .radio {
+  padding: 22px 26px 26px; border-radius: 28px;
+  background:
+    repeating-linear-gradient(92deg, #ffffff05 0 2px, transparent 2px 9px),
+    linear-gradient(100deg, #6b3f1d, #4a2a12 35%, #5d361a 65%, #3f230f);
+  border: 3px solid #b8893b; box-shadow: inset 0 0 40px #0008, 0 20px 60px #0009;
+}
+.mode-radio .onair { color: #ff6a3d; border-color: #ff6a3d88; background: #2a1206aa; }
+.mode-radio .live-dot { background: #ff6a3d; box-shadow: 0 0 12px #ff6a3d; }
+.mode-radio .freq { color: #ffbf5e; text-shadow: 0 0 18px #ff9d2a99; background: #1a0d05; padding: 2px 14px; border-radius: 8px; border: 2px solid #b8893b; }
+.mode-radio .video { border: 6px solid #b8893b; border-radius: 18px; box-shadow: 0 10px 30px #0009; }
+.mode-radio .deck .art img { filter: sepia(.25) saturate(.9) contrast(1.05); }
+.mode-radio .station { color: #ffcf8a; }
+.mode-radio .radio-info h2 { color: #fff3e0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+.mode-radio #nowArtist, .mode-radio .upnext { color: #d9bfa0; }
+.mode-radio .eq i { background: linear-gradient(#ffcf8a, #c8792a); }
+.mode-radio .dial {
+  background: linear-gradient(#f5e9cc, #e0cb9c); border: 4px solid #b8893b; box-shadow: inset 0 3px 10px #7a5520aa;
+}
+.mode-radio .dial::before { background: repeating-linear-gradient(90deg, #4a2e1499 0 1px, transparent 1px 10px); }
+.mode-radio .dial-mark { color: #6b4a26; }
+.mode-radio .dial-mark.on { color: #b3260c; }
+.mode-radio .needle { background: #c62828; box-shadow: 0 0 6px #c6282888; }
+.mode-radio .icon-btn, .mode-radio .am-btn {
+  background: radial-gradient(circle at 35% 30%, #f3d58e, #a8742c 70%, #7a5019); color: #3a2208; border: 0;
+  width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 4px 10px #0008, inset 0 -3px 6px #0004; padding: 14px;
+}
+.mode-radio .play { background: radial-gradient(circle at 35% 30%, #ffe2a0, #c98a35 70%, #8a5a1e); color: #3a2208; box-shadow: 0 6px 18px #0009; }
+.mode-radio #djToggle { color: #ffcf8a; border-color: #b8893b; }
+.mode-radio .dj-tools { border-color: #b8893b66; }
+.tv .mode-radio .dial:focus, .tv .mode-radio button:focus { outline-color: #ffcf8a; }
+.tv .mode-radio .radio { padding: 24px 40px 28px; }
+.tv .mode-radio .icon-btn, .tv .mode-radio .am-btn { width: 76px; height: 76px; padding: 20px; }
+.tv .mode-radio .radio-info h2 { font-size: 58px; }
+/* let the blurred artwork be the whole background; hide the app header while a player is open */
+body:has(#player.mode-am:not([hidden])) { background: transparent; }
+html:has(#player.mode-am:not([hidden])) { background: #0b0614; }
+body:has(#player:not([hidden])) > .top { display: none; }
+#player:not([hidden]) { padding-top: 18px; }
+html:has(body.radio-mode) { background: #0d0704; }
+.radio-info h2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tv .mode-am .radio-info h2 { font-size: 58px; line-height: 1.1; }
+.tv .mode-am .am-progress { margin-top: 26px; }
+/* the standard YouTube thumbnail is 4:3 with black bars: crop them off */
+.deck .art img.hq { object-view-box: inset(12.5% 0 12.5% 0); }
+/* vintage radio sized to fit one TV screen */
+.mode-radio #back { width: 52px; height: 52px; padding: 0; font-size: 20px; }
+.tv .mode-radio #back { width: 64px; height: 64px; }
+.tv .mode-radio .radio { padding: 18px 40px 22px; }
+.tv .mode-radio .radio .video, .tv #player.mode-radio .radio .video { height: 38vh; }
+.tv .mode-radio .radio-info h2 { font-size: 52px; }
+.tv .mode-radio .radio-head { margin-bottom: 4px; }
+.tv .mode-radio .freq { font-size: 34px; }
+.tv .mode-radio .icon-btn, .tv .mode-radio .am-btn { width: 64px; height: 64px; padding: 17px; }
+.tv .mode-radio .play { width: 84px; height: 84px; }
+.tv .mode-radio .controls { margin: 10px 0 4px; }
+.tv .mode-radio .dial { height: 78px; margin-top: 16px; }
+.tv .mode-radio .dial-mark { top: 20px; }
+.tv .mode-radio .dial-mark b { font-size: 15px; }
+/* TV layout space is ~960x540 CSS px (2x density): keep long two-line titles on screen */
+.tv #player:not([hidden]) { padding-top: 8px; }
+.tv .mode-radio .radio-info h2 { font-size: 40px; }
+.tv .mode-radio .radio .video, .tv #player.mode-radio .radio .video { height: 34vh; }
+.tv .mode-radio .eq { height: 24px; margin-top: 6px; }
+.tv .mode-radio .upnext { margin-top: 6px; }
+.tv .mode-am .radio-info h2 { font-size: 46px; }
+/* Hidden players stay tiny (YouTube's minimum is 200x200) so YouTube streams low-resolution video:
+   much lighter on the TV's video decoder and on the internet, and the sound is the same. */
+.video:not(.show-video) .deck iframe { position: absolute; left: 0; top: 0; width: 200px !important; height: 200px !important; }
+.deck { transition: opacity .7s ease; } /* artwork cross-dissolves on a cut */
+
+/* ---------- ♥ love and 15 s seek ---------- */
+.am-btn.seek { width: 40px; height: 40px; opacity: .85; }
+.am-btn.love { width: 40px; height: 40px; }
+.am-btn.love.on { color: #ff2d55; }
+.mode-am .controls .seek:first-child { margin-right: -6px; }
+.mode-am #love { margin-left: 6px; }
+.tv .am-btn.seek, .tv .am-btn.love { width: 54px; height: 54px; }
+.mode-radio .am-btn.seek, .mode-radio .am-btn.love { width: 48px; height: 48px; padding: 11px; }
+.tv .mode-radio .am-btn.seek, .tv .mode-radio .am-btn.love { width: 56px; height: 56px; padding: 13px; }
+.mode-radio .am-btn.love.on { color: #b3260c; }
+.tv .toast { top: 22px; bottom: auto; font-size: 18px; }
+
+/* ---------- live radio + hooks/full button ---------- */
+#player.live #back15, #player.live #fwd15, #player.live #love, #player.live #next,
+#player.live .am-progress, #player.live .upnext, #player.live #modeBtn, #player.live #djToggle,
+#player.live .am-actions { display: none !important; }
+
+.mode-btn { margin-left: auto; }
+.mode-btn + #djToggle { margin-left: 8px; }
+.mode-am .mode-btn { background: #ffffff1f; border: 0; color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px; }
+.tv .mode-am .mode-btn { font-size: 18px; padding: 10px 22px; }
+.mode-radio .mode-btn { color: #ffcf8a; border-color: #b8893b; }
+
+/* band buttons for live radio (Hindi / Mirchi / Bollywood / Marathi / Buddha / EDM) */
+.bands { display: none; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+#player.live .bands { display: flex; }
+.band { border: 2px solid #b8893b; background: #2a170a; color: #ffcf8a; border-radius: 8px; padding: 5px 14px;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 12px; box-shadow: inset 0 -2px 4px #0006; }
+.band.on { background: radial-gradient(circle at 35% 30%, #ffe2a0, #c98a35 70%); color: #3a2208; }
+.tv .band { font-size: 13px; padding: 5px 14px; }
+.tv #player.live .dial { margin-top: 10px; }
+
+/* =====================================================================
+   HOME DASHBOARD: Spyronix design system (tokens from the Spyronix brand book)
+   Light by default (white-first); the brand's dark theme on dark devices and on the TV.
+   ===================================================================== */
+:root {
+  --sx-surface: #fbf1e7; --sx-surface-2: #f3e4d6; --sx-surface-3: #ead6c4; --sx-card: #fffaf5;   /* peach-cream: soft on the eyes */
+  --sx-ink: #0e0e12; --sx-ink-2: #4a4a55; --sx-muted: #6a6170; --sx-line: #efdccb;
+  --sx-inverse: #0e0e12; --sx-on-inverse: #ffffff; --sx-text-accent: #d2420f;
+  --sx-orange-light: #f79634; --sx-orange: #f3752b; --sx-orange-deep: #f05023;
+  --sx-hero: #0e0e12; --sx-hero-2: #1d1d22;
+  --sx-grad: linear-gradient(160deg, #f79634 0%, #f3752b 50%, #f05023 100%);
+  --sx-shadow-card: 0 1px 0 0 rgba(0, 0, 0, .04), 0 24px 48px -30px rgba(30, 25, 15, .35);
+  --sx-shadow-float: 0 22px 40px -22px rgba(20, 20, 40, .45);
+  --sx-focus: 0 0 0 3px #fbf1e7, 0 0 0 4px rgba(243, 117, 43, .45);
+  --sx-font: "Urbanist", "Helvetica Neue", Arial, sans-serif;
+  --sx-serif: "Newsreader", Georgia, serif;
+  --sx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* page ground while the home dashboard is showing */
+html:has(#home:not([hidden])), body:has(#home:not([hidden])) { background: var(--sx-surface); }
+body:has(#home:not([hidden])) { color: var(--sx-ink); font-family: var(--sx-font); max-width: 1180px; }
+.tv body:has(#home:not([hidden])) { max-width: 1600px; }
+
+/* header: Spyronix mark + Spyro Music wordmark */
+.top { padding-block: 18px 6px; gap: 16px; flex-wrap: wrap; }
+.top .brand { gap: 12px; }
+.top .mark { height: 40px; width: auto; display: block; }
+.top .wordmark h1 { font-family: var(--sx-font); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; color: var(--sx-ink); }
+.top .wordmark p { font-family: var(--sx-font); font-size: 13px; font-weight: 500; color: var(--sx-muted); }
+.top-actions { display: flex; align-items: center; gap: 12px; flex: 1; justify-content: flex-end; min-width: 0; }
+.sx-search { display: flex; align-items: center; gap: 8px; background: var(--sx-surface-2); border-radius: 999px; padding: 0 16px;
+  height: 44px; width: min(360px, 100%); color: var(--sx-muted); }
+.sx-search svg { width: 18px; height: 18px; flex: none; }
+.sx-search input { border: 0; background: none; outline: none; width: 100%; font: 500 15px var(--sx-font); color: var(--sx-ink); padding: 0; }
+.sx-search:focus-within { box-shadow: var(--sx-focus); }
+.tv .sx-search { display: none; }
+
+/* shared type */
+.sx-eyebrow { font: 600 12px/16px var(--sx-font); letter-spacing: .12em; text-transform: uppercase; color: var(--sx-text-accent); }
+#home h3 { font: 600 22px/26px var(--sx-font); color: var(--sx-ink); letter-spacing: -0.01em; margin-top: 4px; }
+.sx-note { font: 400 15px/22px var(--sx-font); color: var(--sx-ink-2); margin: 0 0 12px; }
+
+/* buttons: black pill with the orange arrow circle; light secondary pill */
+.sx-btn-primary { display: inline-flex; align-items: center; gap: 14px; height: 48px; padding: 6px 6px 6px 22px; border: 0; border-radius: 999px;
+  background: var(--sx-inverse); color: var(--sx-on-inverse); font: 600 15px/20px var(--sx-font); cursor: pointer;
+  transition: transform .16s var(--sx-ease); }
+.sx-btn-primary.sx-small { height: 44px; padding: 0 22px; }
+.sx-go { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sx-orange); color: #0e0e12; flex: none; }
+.sx-go svg { width: 18px; height: 18px; }
+.sx-btn-secondary { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--sx-surface-2); color: var(--sx-ink);
+  font: 600 15px/20px var(--sx-font); cursor: pointer; transition: transform .16s var(--sx-ease); }
+.sx-btn-secondary.sx-small { height: 38px; padding: 0 16px; font-size: 14px; }
+.sx-btn-primary:active, .sx-btn-secondary:active, .sx-card:active, .sx-band:active { transform: scale(.98); }
+
+/* hero: ink panel; the screen's one gradient moment is the stat numbers */
+.sx-hero { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center;
+  background: var(--sx-hero); border-radius: 28px; padding: 32px; color: #ffffff; box-shadow: var(--sx-shadow-float); }
+.sx-hero .sx-eyebrow { color: #f79634; }
+.sx-hero-title { font: 600 44px/48px var(--sx-font); letter-spacing: -0.02em; margin: 8px 0 10px; color: #ffffff; text-wrap: balance; }
+.sx-hero-title em { font: italic 400 46px/48px var(--sx-serif); color: #f79634; }
+.sx-lede { font: 400 16px/25px var(--sx-font); color: #c4c4cc; max-width: 46ch; }
+.sx-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.sx-hero .sx-btn-primary { background: #ffffff; color: #0e0e12; }
+.sx-hero .sx-btn-secondary { background: #ffffff1f; color: #ffffff; }
+.sx-stats { display: grid; gap: 14px; }
+.sx-stat { display: flex; align-items: baseline; gap: 12px; padding: 14px 18px; background: var(--sx-hero-2); border-radius: 18px; }
+.sx-stat b { font: 700 40px/44px var(--sx-font); letter-spacing: -0.02em; background: var(--sx-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; font-variant-numeric: tabular-nums; min-width: 2.6ch; }
+.sx-stat span { font: 500 14px/18px var(--sx-font); color: #c4c4cc; }
+
+/* sections */
+.sx-section { margin-top: 36px; }
+.sx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+
+/* filter chips (languages, YouTube Music) */
+#home .chip { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--sx-surface-2); color: var(--sx-ink);
+  font: 600 14px/18px var(--sx-font); cursor: pointer; }
+#home .chip.on { background: var(--sx-inverse); color: var(--sx-on-inverse); }
+
+/* station cards: real song artwork on top, 22px radius, long soft shadow */
+.sx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+.sx-grid-sm { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.sx-card { position: relative; display: flex; flex-direction: column; text-align: left; padding: 0; overflow: hidden; cursor: pointer;
+  background: var(--sx-surface); border: 1px solid var(--sx-line); border-radius: 22px; box-shadow: var(--sx-shadow-card); color: var(--sx-ink);
+  transition: transform .28s var(--sx-ease), box-shadow .28s var(--sx-ease); font-family: var(--sx-font); }
+.sx-card[disabled] { opacity: .4; cursor: not-allowed; }
+.sx-card-art { display: block; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; background: var(--sx-grad) center / cover no-repeat; }
+.sx-card-body { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 18px; min-width: 0; }
+.sx-card-title { font: 600 18px/24px var(--sx-font); }
+.sx-card-meta { font: 600 13px/16px var(--sx-font); color: var(--sx-text-accent); }
+.sx-card-tag { font: 400 14px/20px var(--sx-font); color: var(--sx-ink-2); }
+.sx-card .sx-go-sm { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4); }
+
+/* live radio bands: flat cards with a 44px orange icon circle */
+.sx-band { display: flex; align-items: center; gap: 14px; padding: 16px; border: 0; border-radius: 22px; background: var(--sx-surface-2);
+  color: var(--sx-ink); text-align: left; cursor: pointer; font-family: var(--sx-font); transition: transform .28s var(--sx-ease); }
+.sx-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sx-orange); color: #0e0e12; flex: none; }
+.sx-icon svg { width: 22px; height: 22px; }
+.sx-band-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sx-band-text b { font: 600 18px/24px var(--sx-font); }
+.sx-band-text span { font: 400 14px/20px var(--sx-font); color: var(--sx-ink-2); }
+
+/* playlists */
+#home .pl { background: var(--sx-surface-2); border: 0; border-radius: 18px; padding: 14px 16px; min-width: 170px; color: var(--sx-ink); font-family: var(--sx-font); }
+#home .pl b { font: 600 16px/22px var(--sx-font); }
+#home .pl .muted, #home .pl .del { color: var(--sx-muted); }
+#home .empty { color: var(--sx-ink-2); font: 400 15px/22px var(--sx-font); }
+
+/* add a song: filled text fields, 12px radius */
+#home .addlink form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) auto; gap: 10px; align-items: center; }
+#home .addlink input { background: var(--sx-surface-2); border: 0; border-radius: 12px; height: 48px; padding: 0 16px; color: var(--sx-ink); font: 500 15px var(--sx-font); }
+#home .addlink input:focus { outline: none; box-shadow: var(--sx-focus); }
+@media (max-width: 640px) { #home .addlink form { grid-template-columns: 1fr; } }
+
+.sx-footer { margin-top: 36px; padding-block: 18px 110px; border-top: 1px solid var(--sx-line); display: flex; flex-wrap: wrap; gap: 14px;
+  align-items: center; font: 500 13px/18px var(--sx-font); color: var(--sx-muted); }
+.sx-footer .link { color: var(--sx-text-accent); }
+
+/* search results under the header */
+.sx-results:empty { display: none; }
+#home .sx-results { margin-top: 12px; }
+#home .sx-results .song { background: var(--sx-surface-2); color: var(--sx-ink); }
+#home .sx-results .song .meta span { color: var(--sx-muted); }
+
+/* mini player: floating ink pill */
+.mini { background: var(--sx-inverse); color: var(--sx-on-inverse); border: 0; border-radius: 999px; padding: 8px 8px 8px 10px;
+  box-shadow: var(--sx-shadow-float); font-family: var(--sx-font); backdrop-filter: none; }
+.mini img { border-radius: 999px; width: 44px; height: 44px; }
+.mini-text span { color: var(--sx-muted); }
+.mini #miniPlay { background: var(--sx-orange); color: #0e0e12; border: 0; }
+.mini #miniOpen { background: transparent; color: var(--sx-on-inverse); border: 1px solid var(--sx-muted); height: 40px; padding: 0 18px;
+  border-radius: 999px; font: 600 14px var(--sx-font); }
+
+/* focus: the brand's orange halo (TV remote and keyboard) */
+#home button:focus-visible, #home [data-pl]:focus-visible, .mini button:focus-visible { outline: none; box-shadow: var(--sx-focus); }
+.tv #home button:focus, .tv #home [data-pl]:focus, .tv .mini button:focus, .tv #home label:focus { outline: none; box-shadow: var(--sx-focus); }
+.tv #home .sx-card:focus, .tv #home .sx-band:focus { transform: translateY(-3px) scale(1.03); box-shadow: var(--sx-focus); }
+.tv #home .sx-hero button:focus { box-shadow: 0 0 0 3px #1d1d22, 0 0 0 6px #f79634; }
+
+/* TV sizes (its layout space is about 960x540 CSS px) */
+.tv .sx-hero { padding: 26px 30px; }
+.tv .sx-hero-title { font-size: 40px; line-height: 44px; }
+.tv .sx-hero-title em { font-size: 42px; }
+.tv .sx-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.tv .sx-grid-sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tv .sx-card-tag { display: none; }
+
+@media (max-width: 760px) {
+  .sx-hero { grid-template-columns: 1fr; padding: 24px; }
+  .sx-hero-title { font-size: 34px; line-height: 38px; }
+  .sx-hero-title em { font-size: 36px; }
+  .sx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .sx-stat { flex-direction: column; gap: 2px; padding: 12px; }
+  .sx-stat b { font-size: 30px; line-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .sx-card, .sx-band, .sx-btn-primary, .sx-btn-secondary { transition: none; } }
+
+@media (max-width: 560px) { .top-actions { flex-basis: 100%; } .sx-search { width: 100%; } }
+
+
+/* ---------- round 2: phone player, remove songs, sticky header, tab bar ---------- */
+.controls > * { flex: none; }            /* buttons never squash */
+.ctl-break { display: none; }
+
+/* Apple-style player on phones: bigger touch targets */
+@media (max-width: 560px) {
+  .mode-am .radio-head { gap: 8px; flex-wrap: nowrap; }
+  .mode-am .am-station { font-size: 11px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mode-am .mode-btn, .mode-am #djToggle { padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+  .mode-am .controls { gap: 6px; justify-content: space-between; }
+  .mode-am .am-btn { width: 48px; height: 48px; padding: 10px; }
+  .mode-am .am-btn.seek, .mode-am .am-btn.love { width: 44px; height: 44px; padding: 9px; }
+  .mode-am .play { width: 72px; height: 72px; }
+  .radio-info h2 { font-size: 26px; }
+  .am-actions { flex-wrap: wrap; }
+
+  /* vintage radio on phones: station row on top, song row below */
+  .mode-radio .radio { padding: 14px 14px 18px; border-radius: 22px; }
+  .mode-radio .radio-head { flex-wrap: wrap; gap: 8px; }
+  .mode-radio .onair { font-size: 10px; padding: 4px 8px; white-space: nowrap; }
+  .mode-radio .freq { font-size: 20px; padding: 2px 10px; }
+  .mode-radio .mode-btn, .mode-radio #djToggle { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+  .mode-radio .controls { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .mode-radio .ctl-break { display: block; flex-basis: 100%; height: 0; }
+  .mode-radio #stPrev { order: 1; } .mode-radio #play { order: 2; } .mode-radio #stNext { order: 3; }
+  .mode-radio .ctl-break { order: 4; }
+  .mode-radio #back15 { order: 5; } .mode-radio #next { order: 6; } .mode-radio #fwd15 { order: 7; } .mode-radio #love { order: 8; }
+  .mode-radio .play { width: 72px; height: 72px; }
+  .mode-radio .icon-btn, .mode-radio .am-btn { width: 50px; height: 50px; padding: 13px; }
+  .mode-radio .radio-info h2 { font-size: 26px; }
+}
+
+/* actions row in the radio look too */
+.mode-radio .am-actions { justify-content: flex-start; }
+.mode-radio .am-pill { background: #2a170a; color: #ffcf8a; border: 2px solid #b8893b; }
+#player.live #removeSong { display: none; }
+
+/* remove (x) on song rows */
+.song .rm { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; line-height: 1; opacity: .75; flex: none; }
+.song .rm:hover, .song .rm:focus { opacity: 1; }
+
+/* undo toast */
+.toast { display: flex; align-items: center; gap: 12px; }
+.toast[hidden] { display: none !important; }
+.toast-btn { background: #0e0e12; color: #ffffff; border: 0; border-radius: 999px; padding: 6px 14px; font: 600 14px var(--sx-font, inherit); }
+
+/* home: the Spyro header stays put while you scroll */
+body:has(#home:not([hidden])) .top { position: sticky; top: 0; z-index: 30; background: var(--sx-surface);
+  margin-inline: -16px; padding-inline: 16px; padding-block: 12px 10px; border-bottom: 1px solid var(--sx-line); }
+.tv body:has(#home:not([hidden])) .top { position: static; border-bottom: 0; margin-inline: 0; padding-inline: 0; }
+
+/* bottom tab bar: the brand's floating ink pill */
+.sx-tabbar { display: none; }
+body:has(#home:not([hidden])) .sx-tabbar { display: flex; }
+.tv .sx-tabbar, .tv body .sx-tabbar { display: none !important; }
+.sx-tabbar { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: min(440px, calc(100% - 24px)); height: 64px; padding: 6px; gap: 4px; border-radius: 999px;
+  background: var(--sx-inverse); box-shadow: var(--sx-shadow-float); }
+.sx-tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none;
+  border-radius: 999px; color: var(--sx-muted); font: 600 11px/14px var(--sx-font); cursor: pointer; }
+.sx-tabbar button svg { width: 22px; height: 22px; }
+.sx-tabbar button.on { color: var(--sx-on-inverse); }
+.sx-tabbar button.on svg { color: var(--sx-orange); }
+.sx-tabbar button:focus-visible { outline: none; box-shadow: var(--sx-focus); }
+/* mini player sits above the tab bar */
+body:has(#home:not([hidden])) .mini { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+.tv body .mini { bottom: 12px; }
+body:has(#home:not([hidden])) #home { padding-bottom: 80px; }
+
+/* friendlier, shorter hero on phones */
+@media (max-width: 560px) {
+  .sx-hero { padding: 20px; gap: 16px; border-radius: 22px; }
+  .sx-lede { display: none; }
+  .sx-hero-actions { margin-top: 14px; }
+  .sx-stat span { font-size: 12px; }
+  .top .mark { height: 32px; }
+  .top .wordmark h1 { font-size: 19px; }
+  .top .wordmark p { font-size: 12px; }
+  .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sx-card-tag { display: none; }
+  .sx-card-title { font-size: 16px; line-height: 21px; }
+}
+
+/* photo credits */
+.sx-credits { flex-basis: 100%; }
+.sx-credits summary { cursor: pointer; color: var(--sx-text-accent); }
+.sx-credits ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.tv .sx-credits { display: none; }
+
+
+/* ---------- round 3: import dialog, live radio cues ---------- */
+.sx-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tv #importBtn { display: none; }
+.sx-dialog { width: min(520px, 92vw); border: 0; border-radius: 22px; padding: 24px; background: #ffffff; color: #0e0e12;
+  box-shadow: 0 30px 50px -24px rgba(20, 20, 40, .45); font-family: var(--sx-font); }
+.sx-dialog::backdrop { background: #0e0e1299; }
+.sx-dialog h3 { font: 600 22px/26px var(--sx-font); margin-bottom: 8px; }
+.sx-dialog textarea, .sx-dialog input { width: 100%; background: #f4f4f6; color: #0e0e12; border: 0; border-radius: 12px; padding: 12px 14px;
+  font: 500 15px/22px var(--sx-font); margin-top: 10px; resize: vertical; }
+.sx-dialog textarea:focus, .sx-dialog input:focus { outline: none; box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px rgba(243, 117, 43, .35); }
+.sx-dialog #importStatus { margin: 12px 0 0; min-height: 22px; color: #4a4a55; }
+.sx-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.sx-dialog-actions[hidden] { display: none; }
+#home .pl .pl-ytm { display: block; margin-top: 8px; border: 0; background: none; padding: 0; color: var(--sx-text-accent); font: 600 13px var(--sx-font); cursor: pointer; }
+.sx-live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5402a; margin-right: 8px; vertical-align: 1px;
+  box-shadow: 0 0 0 0 rgba(229, 64, 42, .5); animation: sxpulse 1.6s infinite; }
+@keyframes sxpulse { 70% { box-shadow: 0 0 0 7px rgba(229, 64, 42, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 64, 42, 0); } }
+.sx-live-btn { display: inline-flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .sx-live-dot { animation: none; } }
+
+
+/* ---------- live radio first: one-tap station tiles ---------- */
+.sx-live-section { background: #fff4ec; border-radius: 28px; padding: 22px; margin-top: 24px; }
+.sx-live-row { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; }
+.sx-live-tile { flex: none; width: 132px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; scroll-snap-align: start;
+  border: 0; background: #ffffff; border-radius: 18px; padding: 12px; cursor: pointer; box-shadow: var(--sx-shadow-card); font-family: var(--sx-font); color: var(--sx-ink); }
+.sx-live-tile b { font: 600 14px/18px var(--sx-font); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sx-live-tile > span:last-child { font: 500 12px/16px var(--sx-font); color: var(--sx-muted); }
+.sx-live-tile.on { box-shadow: 0 0 0 2px var(--sx-orange); }
+.sx-live-tile.on > span:last-child { color: var(--sx-text-accent); }
+.sx-live-logo { position: relative; width: 56px; height: 56px; border-radius: 14px; background: var(--sx-orange); color: #0e0e12; display: grid; place-items: center; overflow: hidden; margin-bottom: 4px; }
+.sx-live-logo svg { width: 26px; height: 26px; }
+.sx-live-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #ffffff; }
+.sx-live-section .sx-band { background: #ffffff; }
+.tv .sx-live-row { overflow: visible; flex-wrap: wrap; }
+.tv #home .sx-live-tile:focus { transform: translateY(-3px) scale(1.04); box-shadow: var(--sx-focus); outline: none; }
+@media (max-width: 560px) { .sx-live-section { padding: 16px; margin-inline: -4px; border-radius: 22px; } }
+
+@media (max-width: 560px) { .sx-band { padding: 12px; gap: 10px; } .sx-band .sx-icon { width: 36px; height: 36px; } .sx-band-text { min-width: 0; } .sx-band-text b { font-size: 16px; } .sx-band-text span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+
+
+/* ---------- off-white surfaces ---------- */
+.sx-card, .sx-live-tile { background: var(--sx-card); }
+.sx-live-section .sx-band { background: var(--sx-card); }
+.sx-live-section { background: #f6e1cd; }
+.sx-dialog { background: #fffaf5; }
+.sx-dialog textarea, .sx-dialog input { background: #f3e4d6; }
+#home .sx-hero .sx-btn-primary { background: #fffaf5; }
+
+/* =====================================================================
+   Parent-friendly vintage radio: spinning record, VU meters, Hindi labels
+   ===================================================================== */
+.radio-greet { display: none; }
+.mode-record .radio-greet { display: block; font: 500 16px/22px Georgia, "Times New Roman", serif; color: #ffcf8a; margin-bottom: 2px; }
+.mode-record .eq { display: none; }
+
+/* the artwork becomes the label of a record that turns while the song plays */
+.mode-record .video { border-radius: 50%; border: 6px solid #b8893b; background: #111; overflow: hidden;
+  box-shadow: 0 12px 30px #0009, inset 0 0 0 2px #3a2208; }
+.mode-record .deck .art { border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, #151515 0 2px, #222 2px 4px), #151515; }
+.mode-record .deck .art::before { display: none; }
+.mode-record .deck .art img { inset: 27%; width: 46%; height: 46%; border-radius: 50%; box-shadow: 0 0 0 4px #b8893b, 0 0 0 7px #151515; }
+.mode-record .deck .art::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: #e8d2a0; box-shadow: 0 0 0 2px #3a2208; }
+.mode-record .deck .art { animation: spinrec 5s linear infinite; animation-play-state: paused; }
+#player.mode-record:not(.paused) .deck .art { animation-play-state: running; }
+@keyframes spinrec { to { transform: rotate(360deg); } }
+
+/* two analogue VU meters whose needles swing with the music */
+.vu { display: none; }
+.mode-record .vu { display: flex; gap: 10px; margin-top: 8px; }
+.vu-meter { position: relative; width: 92px; height: 50px; border-radius: 8px 8px 4px 4px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 110%, #f8ecc8 0 60%, #e7d3a2 61% 100%); border: 3px solid #b8893b; box-shadow: inset 0 2px 6px #7a552088; }
+.vu-meter::before { content: ""; position: absolute; left: 12%; right: 12%; top: 8px; height: 30px; border-radius: 50% 50% 0 0;
+  border-top: 2px solid #6b4a26; border-right: 4px solid #c62828; }
+.vu-scale { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font: 700 9px/10px Georgia, serif; color: #6b4a26; letter-spacing: .1em; }
+.vu-needle { position: absolute; left: 50%; bottom: 2px; width: 2px; height: 40px; margin-left: -1px; background: #1a0d05; border-radius: 2px;
+  transform-origin: 50% 100%; transform: rotate(-48deg); transition: transform .3s; }
+#player.mode-record:not(.paused) .vu-needle { animation: vu 0.9s ease-in-out infinite alternate; }
+#player.mode-record:not(.paused) .vu-needle.n2 { animation-duration: 1.13s; animation-delay: -.4s; }
+@keyframes vu { 0% { transform: rotate(-38deg); } 35% { transform: rotate(8deg); } 60% { transform: rotate(-12deg); } 100% { transform: rotate(30deg); } }
+
+/* bigger words for the family, and Hindi labels under every knob */
+.mode-record .radio-info h2 { font-size: 34px; line-height: 1.15; }
+.mode-record #nowArtist { font-size: 20px; color: #f3dcb8; }
+.mode-record .station { font-size: 15px; }
+.mode-record .controls { row-gap: 30px; margin-bottom: 26px; align-items: flex-start; }
+.mode-record .controls > button { position: relative; }
+.mode-record .controls > button::after { content: attr(data-hi); position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  white-space: nowrap; font: 600 12px/14px "Noto Sans Devanagari", "Mangal", sans-serif; color: #ffcf8a; pointer-events: none; }
+.mode-record .controls > #play::after { font-size: 13px; color: #fff3e0; }
+#player.live .controls > button::after { display: none; }
+#player.live.mode-record .controls > #play::after, #player.live.mode-record .controls > #stPrev::after, #player.live.mode-record .controls > #stNext::after { display: block; }
+@media (prefers-reduced-motion: reduce) { .mode-record .deck .art, .vu-needle { animation: none !important; } }
+
+/* TV: keep it on one screen */
+.tv .mode-record .radio-greet { font-size: 18px; }
+.tv .mode-record .radio-info h2 { font-size: 40px; }
+.tv .mode-record #nowArtist { font-size: 22px; }
+.tv .mode-record .radio .video, .tv #player.mode-record .radio .video { height: 36vh; }
+.tv .mode-record .vu-meter { width: 84px; height: 44px; }
+.tv .mode-record .vu-needle { height: 34px; }
+.tv .mode-record .controls { margin-bottom: 22px; }
+.tv .mode-record .controls > button::after { font-size: 13px; }
+
+@media (max-width: 560px) {
+  .mode-record .radio-info h2 { font-size: 28px; }
+  .mode-record #nowArtist { font-size: 18px; }
+  .mode-record .radio-main { justify-items: center; text-align: center; }
+  .mode-record .vu { justify-content: center; }
+  .mode-record .radio .video { width: min(240px, 70vw); }
+}
+
+@media (max-width: 560px) { .mode-record .controls { column-gap: 20px; } .mode-record .controls > button::after { font-size: 11px; } .mode-record .controls > #play::after { font-size: 12px; } }
+
+/* TV radio: one screen */
+.tv .mode-radio .am-actions, .tv .mode-radio .upnext { display: none; }
+.tv .mode-radio .radio-info h2 { font-size: 34px; line-height: 1.12; }
+.tv .mode-radio .controls { margin: 8px 0 18px; row-gap: 24px; }
+.tv .mode-radio .vu { margin-top: 4px; }
+.tv .mode-radio .radio .video, .tv #player.mode-radio .radio .video { height: 34vh; }
+
+
+/* =====================================================================
+   HALO radio (Purane Geet + Live radio): Spyronix ink, orange glow,
+   pulsing rings, sound bars, big controls, chips to switch
+   ===================================================================== */
+.halo-rings, .halo-eyebrow, .halo-chips { display: none; }
+.art-wrap { position: relative; }
+
+body.halo-mode { background: radial-gradient(circle at 50% 28%, #3a1a0c 0, #0e0e12 62%) fixed; color: #fff; }
+html:has(body.halo-mode) { background: #0e0e12; }
+#player.mode-halo { font-family: "Urbanist", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+
+/* what the Halo look shows and hides */
+.mode-halo .onair, .mode-halo .radio-greet, .mode-halo #mixName, .mode-halo .vu, .mode-halo .dial,
+.mode-halo .ctl-break, .mode-halo #back15, .mode-halo #fwd15, .mode-halo #stPrev, .mode-halo #stNext { display: none !important; }
+.mode-halo.live #stPrev, .mode-halo.live #stNext { display: grid !important; }
+.mode-halo.live #amPrev, .mode-halo.live #next { display: none !important; }
+.mode-halo .halo-eyebrow { display: block; font: 700 13px/18px "Urbanist", sans-serif; letter-spacing: .08em; color: #f79634; margin-bottom: 4px; }
+.mode-halo .halo-chips { display: flex; }
+.mode-halo .eq { display: flex; }
+.mode-halo .am-station { display: block; }
+
+/* header: back, station name, live frequency, small pills */
+.mode-halo .radio { background: none; border: 0; box-shadow: none; padding: 0; }
+.mode-halo .radio-head { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+.mode-halo #back { width: 44px; height: 44px; border-radius: 50%; background: #ffffff14; color: #fff; border: 0; padding: 0; box-shadow: none; }
+.mode-halo .am-station { flex: 1; min-width: 0; font: 600 14px/18px "Urbanist", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #c4c4cc;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mode-halo .freq { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font: 700 13px "Urbanist", sans-serif;
+  letter-spacing: .12em; color: #ff6a3d; text-shadow: none; white-space: nowrap; }
+.mode-halo .freq::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff6a3d; box-shadow: 0 0 10px #ff6a3d; }
+.mode-halo.live .freq::after { content: " LIVE"; }
+.mode-halo .mode-btn, .mode-halo #djToggle { background: #ffffff14; color: #e6e6ea; border: 0; border-radius: 999px; padding: 7px 12px; font: 600 12px "Urbanist", sans-serif; }
+
+/* the artwork with pulsing orange rings */
+.mode-halo .radio-main { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+.mode-halo .art-wrap { width: min(260px, 66vw); aspect-ratio: 1; display: grid; place-items: center; margin-top: 10px; }
+.mode-halo .halo-rings { display: block; position: absolute; inset: -14%; pointer-events: none; }
+.mode-halo .halo-rings i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f3752b; opacity: 0; }
+#player.mode-halo:not(.paused) .halo-rings i { animation: haloring 3s ease-out infinite; }
+#player.mode-halo:not(.paused) .halo-rings i:nth-child(2) { animation-delay: 1s; }
+#player.mode-halo:not(.paused) .halo-rings i:nth-child(3) { animation-delay: 2s; }
+@keyframes haloring { 0% { transform: scale(.78); opacity: .9; } 100% { transform: scale(1.08); opacity: 0; } }
+.mode-halo .video, .mode-halo.mode-halo .radio .video { width: 82%; height: auto; aspect-ratio: 1; margin: 0; border-radius: 50%; border: 0; overflow: hidden;
+  box-shadow: 0 0 0 6px #0e0e12, 0 0 0 8px #f79634, 0 0 70px #f3752b88; background: #1d1d22; }
+.mode-halo .deck .art { border-radius: 50%; background: #1d1d22; animation: none; }
+.mode-halo .deck .art::before, .mode-halo .deck .art::after { display: none; }
+.mode-halo .deck .art img { inset: 0; width: 100%; height: 100%; border-radius: 50%; box-shadow: none; filter: none; }
+
+/* words */
+.mode-halo .radio-info { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.mode-halo .radio-info h2 { font: 700 30px/34px "Urbanist", sans-serif; color: #fff; letter-spacing: -0.01em; }
+.mode-halo #nowArtist { font: 500 17px/22px "Urbanist", sans-serif; color: #c4c4cc; margin-top: 4px; }
+
+/* sound bars */
+.mode-halo .eq { gap: 4px; height: 28px; align-items: flex-end; margin: 14px 0 4px; }
+.mode-halo .eq i { width: 5px; height: 4px; border-radius: 3px; background: linear-gradient(#f79634, #f05023); }
+#player.mode-halo:not(.paused) .eq i { animation: haloeq .9s ease-in-out infinite alternate; }
+#player.mode-halo:not(.paused) .eq i:nth-child(2) { animation-duration: .7s; } #player.mode-halo:not(.paused) .eq i:nth-child(3) { animation-duration: 1.2s; }
+#player.mode-halo:not(.paused) .eq i:nth-child(4) { animation-duration: .8s; } #player.mode-halo:not(.paused) .eq i:nth-child(5) { animation-duration: 1.05s; }
+@keyframes haloeq { from { height: 4px; } to { height: 28px; } }
+
+/* thin progress for songs */
+.mode-halo .am-progress { display: block; width: 100%; max-width: 420px; margin: 8px 0 0; }
+.mode-halo.live .am-progress { display: none; }
+.mode-halo .am-bar { background: #ffffff22; } .mode-halo .am-fill { background: linear-gradient(90deg, #f79634, #f05023); }
+.mode-halo .am-times { color: #8b8b93; }
+
+/* controls */
+.mode-halo .controls { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 22px; margin: 16px 0 6px; }
+.mode-halo .controls > button { position: relative; }
+.mode-halo .controls > button::after { display: none !important; }
+.mode-halo .am-btn, .mode-halo .icon-btn { width: 60px; height: 60px; padding: 16px; border-radius: 50%; background: #ffffff14; color: #fff; border: 0; box-shadow: none; font-size: 20px; }
+.mode-halo .play { width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(160deg, #f79634, #f05023); color: #0e0e12; border: 0;
+  box-shadow: 0 14px 34px #f3752b66; }
+.mode-halo .play svg { width: 40%; height: 40%; }
+.mode-halo .am-btn.love { width: 46px; height: 46px; padding: 11px; background: none; color: #c4c4cc; }
+.mode-halo .am-btn.love.on { color: #ff6a3d; }
+.mode-halo .upnext { color: #8b8b93; font-size: 14px; margin-top: 10px; text-align: center; }
+.mode-halo .am-actions { justify-content: center; }
+.mode-halo .am-pill { background: #ffffff14; color: #e6e6ea; border: 0; }
+
+/* chips: singers / stations; band buttons on live radio */
+.mode-halo .halo-chips, .mode-halo .bands { gap: 10px; overflow-x: auto; padding: 6px 2px 10px; margin-top: 10px; flex-wrap: nowrap; scrollbar-width: none; }
+.mode-halo .halo-chips::-webkit-scrollbar, .mode-halo .bands::-webkit-scrollbar { display: none; }
+.halo-chip, .mode-halo .band { flex: none; border: 0; border-radius: 999px; padding: 10px 18px; background: #ffffff14; color: #e6e6ea;
+  font: 600 14px "Urbanist", sans-serif; box-shadow: none; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.halo-chip.on, .mode-halo .band.on { background: #ffffff; color: #0e0e12; }
+.mode-halo .bands { display: none; }
+.mode-halo.live .bands { display: flex; }
+.mode-halo.live .bands .band { background: none; border: 1px solid #ffffff33; padding: 8px 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.mode-halo.live .bands .band.on { background: #f3752b; border-color: #f3752b; color: #0e0e12; }
+
+/* focus (TV remote, keyboard) */
+.mode-halo button:focus-visible, .tv .mode-halo button:focus { outline: none !important; box-shadow: 0 0 0 3px #0e0e12, 0 0 0 6px #f79634 !important; }
+.tv .mode-halo .play:focus { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) { .mode-halo .halo-rings i, .mode-halo .eq i { animation: none !important; } }
+
+/* wide screens and TV: artwork on the left, the rest on the right */
+@media (min-width: 720px) {
+  .mode-halo .radio-main { flex-direction: row; align-items: center; text-align: left; gap: 56px; justify-content: center; }
+  .mode-halo .radio-info { align-items: flex-start; max-width: 520px; }
+  .mode-halo .controls { justify-content: flex-start; }
+  .mode-halo .upnext { text-align: left; }
+  .mode-halo .am-actions { justify-content: flex-start; }
+  .mode-halo .art-wrap { width: 300px; flex: none; }
+}
+.tv .mode-halo .art-wrap { width: 42vh; }
+.tv .mode-halo .radio-info h2 { font-size: 40px; line-height: 44px; }
+.tv .mode-halo #nowArtist { font-size: 20px; }
+.tv .mode-halo .am-actions { display: none; }
+.tv .mode-halo .radio-head { margin-bottom: 0; }
+.tv .mode-halo .radio-main { gap: 64px; }
+.tv .mode-halo .halo-chips, .tv .mode-halo .bands { justify-content: center; flex-wrap: wrap; overflow: visible; }
+
+.mode-halo .am-station { order: 1; } .mode-halo .freq { order: 2; } .mode-halo .mode-btn { order: 3; } .mode-halo #djToggle { order: 4; } .mode-halo #back { order: 0; }
+@media (max-width: 560px) { .mode-halo #djToggle { display: none; } .mode-halo .freq { font-size: 12px; } }
+
+.tv .mode-halo .play:focus, .tv .mode-halo .am-btn:focus, .tv .mode-halo .icon-btn:focus, .tv .mode-halo #back:focus { border-radius: 50% !important; }
+.tv .mode-halo .halo-chip:focus, .tv .mode-halo .band:focus { border-radius: 999px !important; }
+
+/* =====================================================================
+   TV 10-foot layout (960x540 CSS px): compact banner + side-scrolling rows,
+   like the phone, instead of a stretched web page
+   ===================================================================== */
+.tv body:has(#home:not([hidden])) { padding: 0 40px 40px; font-size: 16px; max-width: none; }
+.tv ::-webkit-scrollbar { display: none; }
+.tv body:has(#home:not([hidden])) .top { padding: 18px 0 6px; }
+.tv .top .mark { width: 34px; height: 34px; }
+.tv .top .wordmark h1 { font-size: 20px; line-height: 24px; }
+.tv .top .wordmark p { font-size: 12px; line-height: 15px; }
+
+/* banner: one strip, not two thirds of the screen */
+.tv .sx-hero { margin-top: 8px; padding: 22px 28px; border-radius: 24px; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+.tv .sx-hero .sx-eyebrow { font-size: 11px; margin-bottom: 4px; }
+.tv .sx-hero-title { font-size: 30px; line-height: 34px; }
+.tv .sx-hero-title em { font-size: 32px; }
+.tv .sx-lede { display: none; }
+.tv .sx-hero-actions { margin-top: 14px; gap: 12px; }
+.tv .sx-hero-actions button { font-size: 15px; height: 46px; }
+.tv .sx-stats { grid-template-columns: repeat(3, 96px); gap: 10px; }
+.tv .sx-stat { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; border-radius: 16px; }
+.tv .sx-stat b { font-size: 28px; line-height: 30px; }
+.tv .sx-stat span { font-size: 11px; line-height: 14px; }
+
+/* sections: tight headings */
+.tv .sx-section { margin-top: 26px; }
+.tv .sx-live-section { padding: 18px 20px 8px; border-radius: 24px; margin-top: 20px; }
+.tv .sx-head { margin-bottom: 8px; align-items: flex-end; }
+.tv .sx-head h3 { font-size: 22px; line-height: 26px; }
+.tv .sx-head .sx-eyebrow { font-size: 11px; }
+.tv .sx-small, .tv .sx-head button { font-size: 13px; height: 36px; padding: 0 16px; }
+
+/* every list becomes one side-scrolling row; padding leaves room for the focus ring */
+.tv .sx-live-row, .tv #liveBands, .tv #mixes, .tv #playlists, .tv #ytmMixes, .tv #langs {
+  display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden;
+  gap: 14px; padding: 10px 12px 14px; margin: 0 -12px; scroll-padding-inline: 40px; scrollbar-width: none; }
+.tv #langs { padding: 8px 10px; margin: 0; gap: 8px; max-width: 55%; }
+.tv #langs .chip, .tv #langs button { font-size: 13px; padding: 7px 14px; flex: none; }
+
+.tv .sx-live-tile { width: 132px; padding: 10px; border-radius: 16px; }
+.tv .sx-live-logo { width: 52px; height: 52px; border-radius: 12px; }
+.tv .sx-live-tile b { font-size: 14px; line-height: 18px; }
+.tv .sx-live-tile > span:last-child { font-size: 12px; }
+
+.tv .sx-band { flex: none; width: 210px; padding: 10px 12px; gap: 10px; border-radius: 16px; }
+.tv .sx-band .sx-icon { width: 36px; height: 36px; flex: none; }
+.tv .sx-band .sx-icon svg { width: 18px; height: 18px; }
+.tv .sx-band-text { min-width: 0; }
+.tv .sx-band-text b { font-size: 15px; line-height: 19px; }
+.tv .sx-band-text span { font-size: 11px; line-height: 14px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tv #mixes .sx-card { flex: none; width: 176px; border-radius: 18px; }
+.tv .sx-card-art { height: 100px; }
+.tv .sx-card-body { padding: 10px 12px 12px; }
+.tv .sx-card-title { font-size: 15px; line-height: 19px; }
+.tv .sx-card-meta { font-size: 11px; }
+
+.tv #playlists .pl { flex: none; min-width: 200px; }
+.tv #ytmMixes button, .tv #ytmMixes .chip { flex: none; font-size: 13px; padding: 8px 16px; }
+.tv .sx-note { font-size: 13px; margin: 0 0 4px; }
+.tv .sx-footer { margin-top: 20px; font-size: 13px; }
+.tv .sx-credits { display: none; }
+
+/* focus: lift and ring, never clipped */
+.tv #home .sx-card:focus, .tv #home .sx-band:focus, .tv #home .sx-live-tile:focus, .tv #home [data-pl]:focus { transform: scale(1.06); box-shadow: var(--sx-focus); z-index: 2; }
+.tv #home .sx-card, .tv #home .sx-band, .tv #home .sx-live-tile { transition: transform .15s ease, box-shadow .15s ease; }
+
+/* ---------- TV player fixes ---------- */
+/* Halo: rings no longer run into the header; chips sit clear of the artwork */
+.tv .mode-halo .radio-head { margin: 0 0 6px; position: relative; z-index: 2; }
+.tv .mode-halo .radio-main { gap: 64px; margin-top: 14px; }
+.tv .mode-halo .art-wrap { width: 40vh; }
+.tv .mode-halo .halo-rings { inset: -9%; }
+.tv .mode-halo .bands, .tv .mode-halo .halo-chips { justify-content: center; }
+.tv .mode-halo .bands { margin-top: 26px; }
+.tv .mode-halo .halo-chips { margin-top: 4px; }
+.tv .mode-halo .halo-chip { font-size: 14px; padding: 9px 18px; }
+/* Apple-style player: bigger artwork, everything vertically centred */
+.tv .mode-am .radio { min-height: calc(100vh - 20px); display: flex; flex-direction: column; }
+.tv .mode-am .radio-main { flex: 1; align-items: center; gap: 56px; }
+.tv .mode-am .radio .video, .tv .mode-am.mode-am .video { height: 58vh; }
+.tv .mode-am .radio-info h2 { font-size: 44px; line-height: 50px; }
+.tv .mode-am #nowArtist { font-size: 22px; }
+/* rows run to the screen edge instead of being cut at the margin */
+.tv #mixes, .tv #playlists, .tv #ytmMixes { margin-inline: -40px; padding-inline: 40px; scroll-padding-inline: 40px; }
+.tv .sx-live-row, .tv #liveBands { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+/* Apple-style player on TV: big artwork, round focus, controls grouped */
+.tv #player.mode-am .radio .video, .tv #player.mode-am .video { height: 60vh !important; width: auto !important; aspect-ratio: 1; border-radius: 18px; }
+.tv #player.mode-am { font-family: "Urbanist", "Helvetica Neue", Arial, sans-serif; }
+.tv .mode-am .radio-info { max-width: 560px; }
+.tv .mode-am .controls { justify-content: flex-start; gap: 18px; }
+.tv .mode-am .am-btn, .tv .mode-am .play { border-radius: 50% !important; }
+.tv .mode-am .play { width: 96px; height: 96px; }
+.tv .mode-am .upnext { text-align: left; font-size: 17px; }
+.tv .mode-am .am-actions { justify-content: flex-start; }
+.tv .mode-am .am-pill { font-size: 15px; padding: 9px 18px; }
+.tv .mode-am button:focus { border-radius: 999px; }
+.tv .mode-am .am-btn:focus, .tv .mode-am .play:focus, .tv .mode-am #back:focus { border-radius: 50% !important; background: #ffffff2e; box-shadow: 0 0 0 3px #f79634 !important; }
+/* TV mini player: a small corner card, not a bar across the screen */
+.tv .mini { left: auto !important; right: 24px; bottom: 20px; transform: none !important; width: 340px !important; padding: 8px 10px; gap: 10px; border-radius: 18px; }
+.tv .mini img { width: 40px; height: 40px; }
+.tv .mini-text b { font-size: 14px; } .tv .mini-text span { font-size: 12px; }
+.tv .mini #miniPlay { width: 40px; height: 40px; } .tv .mini #miniOpen { height: 36px; padding: 0 14px; font-size: 13px; }
+.tv body:has(#home:not([hidden])) { padding-bottom: 90px; }
+/* TV wooden radio: knobs stay round when the remote selects them */
+.tv .mode-radio .play, .tv .mode-radio .play:focus, .tv .mode-radio .icon-btn:focus, .tv .mode-radio .am-btn:focus, .tv .mode-radio #back:focus { border-radius: 50% !important; }
+.tv .mode-radio .play:focus, .tv .mode-radio .icon-btn:focus, .tv .mode-radio .am-btn:focus, .tv .mode-radio #back:focus { outline: none !important; box-shadow: 0 0 0 4px #2a1606, 0 0 0 8px #ffcf8a !important; }

@@ -1,0 +1,7 @@
+# only the web app goes online; the Android project, APKs and mockups stay on this PC
+android-tv/
+dist/
+mockups/
+start-dhamaal.bat
+.claude/
+*.apk
